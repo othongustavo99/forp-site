@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+const path = Astro.url.pathname;
+---
+<nav class="mobile-actions" aria-label="Acesso rápido pelo celular">
+  <a href="/servicos/#catalogo" aria-current={path === '/servicos/' ? 'page' : undefined}>
+    <Icon name="search" size={19}/><span>Buscar serviço</span>
+  </a>
+  <a href="/contato/" class="mobile-actions-contact" data-open-whatsapp aria-haspopup="dialog" aria-controls="forp-whatsapp-dialog" aria-label="Abrir atendimento por WhatsApp e escolher unidade FORP">
+    <Icon name="whatsapp" size={20}/><span>WhatsApp por unidade</span>
+  </a>
+</nav>

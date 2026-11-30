@@ -1,0 +1,26 @@
+/* FORP · Fase 12 — contatos confiáveis, tipografia e ajustes para a apresentação final. */
+.whatsapp-float { text-decoration: none; }
+.dialog-unit-line { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: stretch; gap: 8px; }
+.dialog-unit-line .dialog-unit { min-width: 0; min-height: 60px; }
+.dialog-unit-line .dialog-unit strong { overflow-wrap: anywhere; }
+.dialog-unit-address { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; min-width: 84px; border: 1px solid #dce8df; border-radius: 10px; background: #f5f9f5; color: #2b6347; font-size: .69rem; font-weight: 730; line-height: 1.1; text-decoration: none; }
+.dialog-unit-address:hover { background: #eaf5eb; border-color: #a5c9ae; }
+.dialog-unit-address:focus-visible { outline: 3px solid #d39c65; outline-offset: 2px; }
+.unit-phone a:hover { color: #1d7a4e; text-decoration-color: currentColor; }
+/* Links de ação e títulos longos devem permanecer legíveis em telas pequenas. */
+.dialog-unit-line :is(a,span,strong), .contact-option, .unit-card, .service-detail { min-width: 0; }
+@media (max-width: 640px) {
+  .dialog-unit-line { gap: 6px; }
+  .dialog-unit-address { min-width: 76px; padding-inline: 3px; }
+  .dialog-unit-line .dialog-unit { padding: 11px 10px; gap: 8px; }
+  .dialog-unit-line .dialog-unit small { font-size: .69rem; }
+}
+@media (max-width: 359px) {
+  .dialog-unit-address { min-width: 66px; font-size: .65rem; }
+  .dialog-unit-line .dialog-unit { padding: 10px 8px; }
+  .dialog-unit-line .dialog-unit svg { width: 15px; flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-float { transition: none; }
+}
+

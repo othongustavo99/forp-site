@@ -1,0 +1,47 @@
+/* FASE 05 — FAQ institucional, microinterações discretas e refinamento responsivo */
+.faq-section { background: #fff; border-top: 1px solid var(--line); }
+.faq-layout { display: grid; grid-template-columns: minmax(270px,.85fr) minmax(0,1.15fr); gap: clamp(35px,6.5vw,108px); align-items: start; }
+.faq-intro { position: sticky; top: 122px; }
+.faq-intro h2 { margin: 19px 0 20px; font-size: clamp(2.1rem,3.6vw,3.35rem); line-height: 1.15; }
+.faq-intro h2 em { font-style: normal; color: var(--green); }
+.faq-intro p { color: var(--muted); max-width: 390px; font-size: .94rem; }
+.faq-intro .text-link { margin-top: 17px; }
+.faq-list { border-top: 1px solid #d9e5dc; }
+.faq-item { border-bottom: 1px solid #d9e5dc; }
+.faq-item summary { display: flex; align-items: center; gap: 16px; padding: 25px 0; list-style: none; cursor: pointer; color: var(--ink); transition: color .16s ease; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary:hover { color: var(--green); }
+.faq-question { flex: 1; font-size: 1rem; line-height: 1.5; font-weight: 730; letter-spacing: -.015em; }
+.faq-indicator { display: grid; place-items: center; flex: 0 0 33px; height: 33px; border-radius: 50%; background: #eff6ef; color: #267048; transition: transform .18s ease,background .18s ease; }
+.faq-item[open] .faq-indicator { transform: rotate(45deg); background: #dceee0; }
+.faq-answer { padding: 0 36px 20px 0; }
+.faq-answer p { color: #63786b; font-size: .91rem; margin: 0; line-height: 1.76; }
+.faq-page-hero { background: linear-gradient(150deg,#f9fbf8,#edf5ed); }
+.faq-service-link { padding-block: 74px; background: #fff; }
+.faq-service-link-inner { border-block: 1px solid #dfe9e2; padding-block: 36px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.faq-service-link h2 { margin: 10px 0 5px; font-size: clamp(1.65rem,2.5vw,2.25rem); }
+.faq-service-link p { color: var(--muted); font-size: .9rem; max-width: 605px; margin: 0; }
+.faq-service-link-actions { display: flex; gap: 10px; flex-wrap: wrap; flex-shrink: 0; }
+.faq-service-link-actions .btn { padding-inline: 17px; }
+/* Consistência de acessibilidade e ergonomia */
+:where(input,button,a,summary):focus-visible { outline-color: #ad6e43; outline-offset: 4px; }
+:where(.faq-item, .faq-section) { scroll-margin-top: 114px; }
+@media (max-width: 890px) {
+  .faq-layout { grid-template-columns: 1fr; gap: 35px; }
+  .faq-intro { position: static; }
+  .faq-service-link-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .faq-section { padding-block: 70px; }
+  .faq-intro h2 { font-size: clamp(2.05rem,8vw,2.65rem); }
+  .faq-item summary { padding-block: 21px; gap: 10px; }
+  .faq-question { font-size: .9rem; }
+  .faq-indicator { height: 30px; flex-basis: 30px; }
+  .faq-answer { padding: 0 12px 20px 0; }
+  .faq-answer p { font-size: .85rem; }
+  .faq-service-link { padding-block: 42px; }
+  .faq-service-link-inner { padding-block: 30px; }
+  .faq-service-link-actions { width: 100%; flex-direction: column; }
+  .faq-service-link-actions .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .faq-indicator { transition: none; } }

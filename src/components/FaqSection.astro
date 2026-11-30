@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+import { faqs } from '../data/faqs';
+interface Props { compact?: boolean; }
+const { compact = false } = Astro.props;
+const displayed = compact ? faqs.slice(0, 4) : faqs;
+---
+<section class="section faq-section" id="duvidas-frequentes" aria-labelledby="faq-title">
+  <div class="container faq-layout">
+    <div class="faq-intro">
+      <h2 id="faq-title">Dúvidas frequentes</h2>
+      <p>Encontre orientações rápidas sobre especialidades, unidades e formas de atendimento.</p>
+      {compact ? <a class="text-link" href="/duvidas-frequentes/">Ver todas as dúvidas <Icon name="arrow" size={18}/></a> : <a class="text-link" href="/contato/">Ainda precisa de ajuda? <Icon name="arrow" size={18}/></a>}
+    </div>
+    <div class="faq-list">
+      {displayed.map(item => <details class="faq-item" name="forp-faq">
+        <summary><span class="faq-question">{item.question}</span><span class="faq-indicator" aria-hidden="true"><Icon name="plus" size={19}/></span></summary>
+        <div class="faq-answer"><p>{item.answer}</p></div>
+      </details>)}
+    </div>
+  </div>
+</section>

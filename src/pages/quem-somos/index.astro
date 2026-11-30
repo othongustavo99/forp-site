@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import MediaPanel from '../../components/MediaPanel.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+import BrandMark from '../../components/BrandMark.astro';
+import { hasOfficialBrand } from '../../data/brand';
+---
+<BaseLayout title="Quem somos | FORP" description="Conheça a FORP e seu compromisso com medicina ocupacional, engenharia de segurança e capacitação profissional.">
+  <section class="page-hero"><div class="container"><p class="breadcrumb"><a href="/">Início</a> <span>/</span> Quem somos</p><span class="eyebrow">Nossa essência</span><h1>Cuidamos de pessoas.<br/><em>Construímos prevenção.</em></h1><p>Segurança e saúde do trabalho feitas com responsabilidade, proximidade e respeito às pessoas.</p></div></section>
+  <section class="section"><div class="container about-story about-story-visual"><div><span class="eyebrow">A FORP</span><h2>Acreditamos que cuidar das pessoas é cuidar do futuro.</h2><MediaPanel image="facade" className="about-story-photo" /></div><div class="about-story-copy"><p>Atuamos com serviços de consultoria em Medicina Ocupacional e Segurança do Trabalho, apoiando empresas de diferentes segmentos no cuidado com seus colaboradores.</p><p>Nossa atuação integra avaliação médica, engenharia de segurança, elaboração de programas, laudos e capacitação profissional. O propósito é contribuir para ambientes mais saudáveis e seguros.</p><p>Estamos presentes em localidades de Minas Gerais e São Paulo, com atendimento direcionado à realidade de cada empresa.</p><div class="story-signature"><Icon name="shield" size={24}/><span>Ética, compromisso e cuidado com as pessoas.</span></div>{hasOfficialBrand && <div class="forp-original-mark-panel"><BrandMark context="about"/><span>FORP · Segurança &amp; Saúde do Trabalho</span></div>}</div></div></section>
+  <section class="section section-muted"><div class="container"><div class="section-heading"><div><span class="eyebrow">O que nos move</span><h2>Missão, visão e valores.</h2></div></div><div class="values-grid"><article><Icon name="health" size={26}/><h3>Missão</h3><p>Promover saúde e segurança do trabalho com excelência e serviços integrados de medicina ocupacional, engenharia e capacitação. Proteger pessoas e apoiar empresas na prevenção de riscos.</p></article><article><Icon name="globe" size={26}/><h3>Visão</h3><p>Ser referência em Saúde e Segurança do Trabalho, reconhecida pela qualidade técnica, inovação, cuidado com as pessoas e parceria estratégica com as empresas.</p></article><article><Icon name="shield" size={26}/><h3>Valores</h3><p>Segurança, ética, compromisso, excelência técnica e inovação, com parcerias baseadas em confiança, responsabilidade e resultado.</p></article></div></div></section>
+  <SectionCTA eyebrow="Conte com a FORP" heading="Sua empresa merece um cuidado próximo e especializado." />
+</BaseLayout>

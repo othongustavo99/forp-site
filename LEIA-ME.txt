@@ -1,0 +1,20 @@
+CORREÇÃO FIEL DA LOGO - FORP
+
+Problema anterior: foi usado um SVG redesenhado, que mudou a forma e a posição da marca.
+Nesta correção, o cabeçalho utiliza a primeira imagem original enviada pelo cliente,
+apenas com o fundo verde-escuro convertido em branco.
+
+INSTALAÇÃO
+1. Na pasta do seu projeto forp-site, copie as pastas src e public deste ZIP.
+2. Confirme a substituição de BrandMark.astro e phase14.css.
+3. No terminal: npm run checar:apresentacao
+4. Depois: npm run apresentar
+5. Recarregue usando Ctrl+F5.
+
+Se ainda vir o logo anterior:
+- Confira que o arquivo public/images/marca/forp-logo-original-branco.png existe.
+- Abra http://localhost:4321/images/marca/forp-logo-original-branco.png
+- Confira no BrandMark.astro a referencia forp-logo-original-branco.png.
+- Encerre e reinicie o servidor Astro.
+
+A nova marca aparece APENAS no cabeçalho; rodape e institucional seguem iguais.

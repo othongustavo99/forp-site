@@ -1,0 +1,15 @@
+---
+import { company, units } from '../data/site';
+import { serviceGroups, serviceHref } from '../data/services';
+import Icon from './Icon.astro';
+import BrandMark from './BrandMark.astro';
+---
+<footer class="footer">
+  <div class="container footer-top">
+    <div class="footer-intro"><BrandMark context="footer"/><p>Segurança, saúde e prevenção para pessoas e empresas.</p><a class="footer-social" href={company.instagram} target="_blank" rel="noopener noreferrer"><Icon name="instagram" size={17}/>{company.instagramHandle}</a></div>
+    <div class="footer-links"><h3>Explore</h3><a href="/quem-somos/">Quem somos</a><a href="/servicos/">Todos os serviços</a><a href="/convenio-forp/">Conveniado FORP</a><a href="/unidades/">Nossas unidades</a><a href="/contato/">Contato</a><a href="/duvidas-frequentes/">Dúvidas frequentes</a></div>
+    <div class="footer-links"><h3>Especialidades</h3>{serviceGroups.map(g=><a href={serviceHref(g)}>{g.shortTitle}</a>)}</div>
+    <div class="footer-links"><h3>Onde estamos</h3>{units.map(u=><a href={`/unidades/#${u.id}`}>{u.city} — {u.state}</a>)}</div>
+  </div>
+  <div class="container footer-bottom"><a class="footer-back-to-top" href="#topo" aria-label="Voltar ao início desta página">Voltar ao topo <Icon name="arrow" size={15}/></a><span>© {new Date().getFullYear()} FORP. Todos os direitos reservados.</span><a href="/privacidade/">Privacidade</a><span>Site institucional desenvolvido por <a href="https://frequencia40.com.br/" target="_blank" rel="noopener noreferrer">Frequência40</a></span></div>
+</footer>

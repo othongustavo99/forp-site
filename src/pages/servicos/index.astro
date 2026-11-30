@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import MediaPanel from '../../components/MediaPanel.astro';
+import ServiceExplorer from '../../components/ServiceExplorer.astro';
+import { serviceGroups, serviceHref } from '../../data/services';
+---
+<BaseLayout title="Serviços | FORP" description="Conheça os serviços de medicina ocupacional, engenharia de segurança do trabalho e capacitação em Normas Regulamentadoras da FORP.">
+  <section class="page-hero services-page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Início</a> <span>/</span> Serviços</p>
+      <h1>Serviços de saúde e segurança do trabalho</h1>
+      <p>Encontre exames, laudos, programas de prevenção e treinamentos para sua equipe.</p>
+      <a class="text-link" href="#especialidades">Explorar por especialidade <Icon name="arrow" size={18}/></a>
+    </div>
+  </section>
+
+  <ServiceExplorer/>
+
+  <section class="section" id="especialidades">
+    <div class="container">
+      <div class="section-heading"><div><h2>Especialidades</h2></div></div>
+      <div class="service-feature-grid">
+        {serviceGroups.map(group => (
+          <article class="service-feature">
+            <div class="service-card-visual"><MediaPanel image={group.icon} className="service-photo"/></div>
+            <div class="service-feature-copy">
+              <h3>{group.shortTitle}</h3>
+              <p>{group.summary}</p>
+              <a href={serviceHref(group)} class="service-link" aria-label={`Ver serviços de ${group.shortTitle}`}>Ver serviços <Icon name="arrow" size={18}/></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-service-link section" aria-label="Ajuda para escolher um serviço">
+    <div class="container faq-service-link-inner">
+      <div><h2>Precisa de ajuda para escolher?</h2><p>Nossa equipe pode orientar você sobre os serviços mais adequados para sua empresa.</p></div>
+      <div class="faq-service-link-actions">
+        <a class="btn btn-outline" href="/duvidas-frequentes/">Dúvidas frequentes</a>
+        <a class="btn btn-primary" href="/contato/">Falar com a FORP</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

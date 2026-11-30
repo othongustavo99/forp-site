@@ -1,0 +1,344 @@
+{
+  "cambui-01": {
+    "original": "/images/originais/cambui-01.jpg",
+    "width": 3280,
+    "height": 1472,
+    "variants": [
+      {
+        "src": "/images/otimizadas/cambui-01-480.webp",
+        "width": 480,
+        "height": 215
+      },
+      {
+        "src": "/images/otimizadas/cambui-01-960.webp",
+        "width": 960,
+        "height": 431
+      },
+      {
+        "src": "/images/otimizadas/cambui-01-1600.webp",
+        "width": 1600,
+        "height": 718
+      }
+    ]
+  },
+  "cambui-02": {
+    "original": "/images/originais/cambui-02.jpg",
+    "width": 3280,
+    "height": 1472,
+    "variants": [
+      {
+        "src": "/images/otimizadas/cambui-02-480.webp",
+        "width": 480,
+        "height": 215
+      },
+      {
+        "src": "/images/otimizadas/cambui-02-960.webp",
+        "width": 960,
+        "height": 431
+      },
+      {
+        "src": "/images/otimizadas/cambui-02-1600.webp",
+        "width": 1600,
+        "height": 718
+      }
+    ]
+  },
+  "cambui-03": {
+    "original": "/images/originais/cambui-03.jpg",
+    "width": 1472,
+    "height": 3280,
+    "variants": [
+      {
+        "src": "/images/otimizadas/cambui-03-480.webp",
+        "width": 480,
+        "height": 1070
+      },
+      {
+        "src": "/images/otimizadas/cambui-03-960.webp",
+        "width": 960,
+        "height": 2139
+      },
+      {
+        "src": "/images/otimizadas/cambui-03-1472.webp",
+        "width": 1472,
+        "height": 3280
+      }
+    ]
+  },
+  "cambui-04": {
+    "original": "/images/originais/cambui-04.jpg",
+    "width": 1472,
+    "height": 3280,
+    "variants": [
+      {
+        "src": "/images/otimizadas/cambui-04-480.webp",
+        "width": 480,
+        "height": 1070
+      },
+      {
+        "src": "/images/otimizadas/cambui-04-960.webp",
+        "width": 960,
+        "height": 2139
+      },
+      {
+        "src": "/images/otimizadas/cambui-04-1472.webp",
+        "width": 1472,
+        "height": 3280
+      }
+    ]
+  },
+  "monte-verde-01": {
+    "original": "/images/originais/monte-verde-01.jpg",
+    "width": 3280,
+    "height": 1472,
+    "variants": [
+      {
+        "src": "/images/otimizadas/monte-verde-01-480.webp",
+        "width": 480,
+        "height": 215
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-01-960.webp",
+        "width": 960,
+        "height": 431
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-01-1600.webp",
+        "width": 1600,
+        "height": 718
+      }
+    ]
+  },
+  "monte-verde-02": {
+    "original": "/images/originais/monte-verde-02.jpg",
+    "width": 1832,
+    "height": 4080,
+    "variants": [
+      {
+        "src": "/images/otimizadas/monte-verde-02-480.webp",
+        "width": 480,
+        "height": 1069
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-02-960.webp",
+        "width": 960,
+        "height": 2138
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-02-1600.webp",
+        "width": 1600,
+        "height": 3563
+      }
+    ]
+  },
+  "monte-verde-03": {
+    "original": "/images/originais/monte-verde-03.jpg",
+    "width": 3280,
+    "height": 1472,
+    "variants": [
+      {
+        "src": "/images/otimizadas/monte-verde-03-480.webp",
+        "width": 480,
+        "height": 215
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-03-960.webp",
+        "width": 960,
+        "height": 431
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-03-1600.webp",
+        "width": 1600,
+        "height": 718
+      }
+    ]
+  },
+  "monte-verde-04": {
+    "original": "/images/originais/monte-verde-04.jpg",
+    "width": 3280,
+    "height": 1472,
+    "variants": [
+      {
+        "src": "/images/otimizadas/monte-verde-04-480.webp",
+        "width": 480,
+        "height": 215
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-04-960.webp",
+        "width": 960,
+        "height": 431
+      },
+      {
+        "src": "/images/otimizadas/monte-verde-04-1600.webp",
+        "width": 1600,
+        "height": 718
+      }
+    ]
+  },
+  "braganca-01": {
+    "original": "/images/originais/braganca-01.jpg",
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "src": "/images/otimizadas/braganca-01-480.webp",
+        "width": 480,
+        "height": 600
+      },
+      {
+        "src": "/images/otimizadas/braganca-01-960.webp",
+        "width": 960,
+        "height": 1200
+      },
+      {
+        "src": "/images/otimizadas/braganca-01-1080.webp",
+        "width": 1080,
+        "height": 1350
+      }
+    ]
+  },
+  "braganca-02": {
+    "original": "/images/originais/braganca-02.jpg",
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "src": "/images/otimizadas/braganca-02-480.webp",
+        "width": 480,
+        "height": 600
+      },
+      {
+        "src": "/images/otimizadas/braganca-02-960.webp",
+        "width": 960,
+        "height": 1200
+      },
+      {
+        "src": "/images/otimizadas/braganca-02-1080.webp",
+        "width": 1080,
+        "height": 1350
+      }
+    ]
+  },
+  "braganca-03": {
+    "original": "/images/originais/braganca-03.jpg",
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "src": "/images/otimizadas/braganca-03-480.webp",
+        "width": 480,
+        "height": 600
+      },
+      {
+        "src": "/images/otimizadas/braganca-03-960.webp",
+        "width": 960,
+        "height": 1200
+      },
+      {
+        "src": "/images/otimizadas/braganca-03-1080.webp",
+        "width": 1080,
+        "height": 1350
+      }
+    ]
+  },
+  "servico-engenharia": {
+    "original": "/images/originais/servico-engenharia.png",
+    "width": 800,
+    "height": 520,
+    "variants": [
+      {
+        "src": "/images/otimizadas/servico-engenharia-480.webp",
+        "width": 480,
+        "height": 312
+      },
+      {
+        "src": "/images/otimizadas/servico-engenharia-800.webp",
+        "width": 800,
+        "height": 520
+      }
+    ]
+  },
+  "servico-medicina": {
+    "original": "/images/originais/servico-medicina.png",
+    "width": 1248,
+    "height": 832,
+    "variants": [
+      {
+        "src": "/images/otimizadas/servico-medicina-480.webp",
+        "width": 480,
+        "height": 320
+      },
+      {
+        "src": "/images/otimizadas/servico-medicina-960.webp",
+        "width": 960,
+        "height": 640
+      },
+      {
+        "src": "/images/otimizadas/servico-medicina-1248.webp",
+        "width": 1248,
+        "height": 832
+      }
+    ]
+  },
+  "servico-capacitacao": {
+    "original": "/images/originais/servico-capacitacao.png",
+    "width": 800,
+    "height": 520,
+    "variants": [
+      {
+        "src": "/images/otimizadas/servico-capacitacao-480.webp",
+        "width": 480,
+        "height": 312
+      },
+      {
+        "src": "/images/otimizadas/servico-capacitacao-800.webp",
+        "width": 800,
+        "height": 520
+      }
+    ]
+  },
+  "banner-medicina": {
+    "original": "/images/originais/banner-medicina.png",
+    "width": 1920,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/otimizadas/banner-medicina-480.webp",
+        "width": 480,
+        "height": 200
+      },
+      {
+        "src": "/images/otimizadas/banner-medicina-960.webp",
+        "width": 960,
+        "height": 400
+      },
+      {
+        "src": "/images/otimizadas/banner-medicina-1600.webp",
+        "width": 1600,
+        "height": 667
+      }
+    ]
+  },
+  "banner-capacitacao": {
+    "original": "/images/originais/banner-capacitacao.png",
+    "width": 1920,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/otimizadas/banner-capacitacao-480.webp",
+        "width": 480,
+        "height": 200
+      },
+      {
+        "src": "/images/otimizadas/banner-capacitacao-960.webp",
+        "width": 960,
+        "height": 400
+      },
+      {
+        "src": "/images/otimizadas/banner-capacitacao-1600.webp",
+        "width": 1600,
+        "height": 667
+      }
+    ]
+  }
+}

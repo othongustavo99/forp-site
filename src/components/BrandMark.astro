@@ -1,0 +1,19 @@
+---
+import { hasOfficialBrand, officialBrand } from '../data/brand';
+interface Props { context?: 'header' | 'footer' | 'about'; }
+const { context = 'header' } = Astro.props;
+const isHeader = context === 'header';
+const useOriginal = hasOfficialBrand && (context !== 'header' || officialBrand.aspectRatio >= 1.65);
+const src = isHeader ? '/images/marca/forp-logo-exata-cabecalho.png' : (useOriginal ? officialBrand.src : '/forp-brand.svg');
+const width = isHeader ? 1011 : (useOriginal ? officialBrand.width : 293);
+const height = isHeader ? 839 : (useOriginal ? officialBrand.height : 84);
+---
+<img
+  src={src}
+  width={width}
+  height={height}
+  class:list={['forp-brand-mark', isHeader && 'forp-brand-header-exata', useOriginal && 'forp-brand-official', `forp-brand-${context}`]}
+  alt={isHeader ? 'FORP' : 'FORP — Segurança e Saúde do Trabalho'}
+  decoding="async"
+  loading={context === 'header' ? 'eager' : 'lazy'}
+/>

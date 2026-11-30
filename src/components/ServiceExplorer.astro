@@ -1,0 +1,140 @@
+---
+import Icon from './Icon.astro';
+import { serviceGroups, serviceHref, serviceAnchor } from '../data/services';
+const allServices = serviceGroups
+  .flatMap(group => group.services.map((item, index) => ({ ...item, group, index })))
+  .sort((first, second) => first.index - second.index);
+---
+<section class="section service-explorer-section" id="catalogo" aria-labelledby="catalogo-titulo">
+  <div class="container">
+    <div class="section-heading explorer-heading">
+      <div><h2 id="catalogo-titulo">Catálogo de serviços</h2></div>
+      <p>Pesquise por exame, documento ou norma, ou filtre por especialidade.</p>
+    </div>
+    <div class="service-explorer" data-service-explorer>
+      <div class="explorer-toolbar" hidden>
+        <div class="explorer-search-field">
+          <label for="service-search">Pesquisar serviços</label>
+          <div class="explorer-input-wrap">
+            <span class="explorer-search-icon"><Icon name="search" size={20}/></span>
+            <input id="service-search" type="search" placeholder="Ex.: PCMSO, audiometria, NR 35" autocomplete="off" aria-controls="service-results" />
+            <button type="button" data-search-clear class="explorer-clear" hidden>Limpar busca</button>
+          </div>
+        </div>
+        <div class="explorer-filters" role="group" aria-label="Filtrar por especialidade">
+          <button type="button" data-filter="all" aria-pressed="true">Todos</button>
+          {serviceGroups.map(group => <button type="button" data-filter={group.slug} aria-pressed="false">{group.shortTitle}</button>)}
+        </div>
+      </div>
+
+      <p class="explorer-result-count" data-result-count role="status">{allServices.length} serviços disponíveis</p>
+      <div class="explorer-results" id="service-results">
+        {allServices.map(({name,description,group}) => (
+          <article class="explorer-result" data-service-entry data-group={group.slug} data-search={`${name} ${description} ${group.shortTitle}`}>
+            <div class="explorer-result-copy">
+              <span class="explorer-result-category">{group.shortTitle}</span>
+              <h3><a href={`${serviceHref(group)}#${serviceAnchor(name)}`}>{name} <Icon name="arrow" size={17}/></a></h3>
+              <p>{description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="explorer-empty" data-empty-results hidden>
+        <h3>Nenhum serviço encontrado</h3>
+        <p>Tente outro termo ou limpe os filtros para ver todo o catálogo.</p>
+        <button class="btn btn-outline" type="button" data-reset-filters>Limpar filtros</button>
+      </div>
+      <div class="explorer-more" data-result-footer hidden>
+        <button class="btn btn-outline" type="button" data-show-more>Mostrar mais serviços <Icon name="down" size={18}/></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-service-explorer]');
+
+  function normalize(value: string) {
+    return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\bnr\s*0?(\d+)\b/g, 'nr $1')
+      .trim();
+  }
+
+  if (root) {
+    const toolbar = root.querySelector<HTMLElement>('.explorer-toolbar')!;
+    const input = root.querySelector<HTMLInputElement>('#service-search')!;
+    const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const entries = [...root.querySelectorAll<HTMLElement>('[data-service-entry]')]
+      .map(element => {
+        const search = normalize(element.dataset.search ?? '');
+        return { element, search, words: new Set(search.split(' ')) };
+      });
+    const count = root.querySelector<HTMLElement>('[data-result-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty-results]')!;
+    const clear = root.querySelector<HTMLButtonElement>('[data-search-clear]')!;
+    const reset = root.querySelector<HTMLButtonElement>('[data-reset-filters]')!;
+    const footer = root.querySelector<HTMLElement>('[data-result-footer]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-show-more]')!;
+    const pageSize = 6;
+    let limit = pageSize;
+    let category = 'all';
+
+    function render() {
+      const tokens = normalize(input.value).split(' ').filter(Boolean);
+      const matches: HTMLElement[] = [];
+      for (const { element, search, words } of entries) {
+        const eligible = (category === 'all' || element.dataset.group === category)
+          && tokens.every(token => /^\d+$/.test(token) ? words.has(token) : search.includes(token));
+        if (eligible) matches.push(element);
+        element.hidden = !eligible || matches.length > limit;
+      }
+      const total = matches.length;
+      const totalText = total === 1 ? '1 serviço encontrado' : `${total} serviços encontrados`;
+      count.textContent = limit < total ? `Mostrando ${limit} de ${total} serviços` : totalText;
+      empty.hidden = total > 0;
+      clear.hidden = input.value.length === 0;
+      footer.hidden = limit >= total;
+      filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
+      return matches;
+    }
+
+    function readLocation() {
+      const params = new URLSearchParams(location.search);
+      const selected = params.get('categoria');
+      category = filters.some(button => button.dataset.filter === selected) ? selected! : 'all';
+      input.value = params.get('q') ?? '';
+      limit = pageSize;
+      render();
+    }
+
+    function apply() {
+      const url = new URL(location.href);
+      const query = input.value.trim();
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      if (category === 'all') url.searchParams.delete('categoria');
+      else url.searchParams.set('categoria', category);
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+      limit = pageSize;
+      render();
+    }
+
+    toolbar.hidden = false;
+    readLocation();
+    window.addEventListener('popstate', readLocation);
+    input.addEventListener('input', apply);
+    filters.forEach(button => button.addEventListener('click', () => {
+      category = button.dataset.filter ?? 'all';
+      apply();
+    }));
+    clear.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+    reset.addEventListener('click', () => { category = 'all'; input.value = ''; apply(); input.focus(); });
+    more.addEventListener('click', () => {
+      const firstNewIndex = limit;
+      limit += pageSize;
+      render()[firstNewIndex]?.querySelector<HTMLAnchorElement>('h3 a')?.focus();
+    });
+  }
+</script>

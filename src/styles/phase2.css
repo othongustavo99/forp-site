@@ -1,0 +1,240 @@
+/* FORP — Fase 02 | Camada de refinamento visual
+ * Mantida separada do CSS da Fase 01 para facilitar revisão, testes e reversão.
+ * Sem dependências de fontes externas ou bibliotecas de animação.
+ */
+:root {
+  --forest: #103e30;
+  --forest-dark: #082b21;
+  --green: #217b57;
+  --orange: #b8764d;
+  --ink: #17342a;
+  --muted: #667b70;
+  --line: #e1ebe5;
+  --cream: #f5f8f4;
+  --radius-lg: 18px;
+}
+
+/* Base e acessibilidade */
+body { background: #fff; }
+img { height: auto; }
+::selection { background: #c9e6d2; color: #0e3026; }
+.header { background: rgba(255,255,255,.94); box-shadow: 0 2px 18px rgba(14,50,33,.025); }
+.header-inner { min-height: 82px; }
+.header-brand { width: 180px; }
+.header-cta, .btn { border-radius: 9px; }
+.header-cta:focus-visible, .btn:focus-visible, .text-link:focus-visible,
+.whatsapp-float:focus-visible, .contact-option:focus-visible { outline-offset: 4px; }
+.nav-desktop a[aria-current="page"] { color: var(--forest); }
+.nav-desktop a[aria-current="page"]::after { content: ''; display: block; width: 100%; height: 2px; background: var(--green); margin-top: 4px; }
+.nav-mobile nav a[aria-current="page"]:not(.nav-mobile-cta) { color: var(--green); background: #f1f8f2; }
+.nav-mobile nav { z-index: 120; }
+.nav-mobile summary { background: white; }
+.nav-mobile[open] summary { background: #f0f7f2; border-color: #b8d4c2; }
+.eyebrow { letter-spacing: .13em; }
+.section { padding-block: 102px; }
+.section-heading h2 { letter-spacing: -.052em; }
+.text-link, .service-link { text-underline-offset: 4px; }
+.btn-primary { box-shadow: 0 10px 24px rgba(13,64,43,.13); }
+.btn-primary:hover { box-shadow: 0 14px 28px rgba(13,64,43,.16); }
+
+/* Painéis visuais com fundo de contingência; a Fase 3 usa ilustrações locais */
+.media-panel { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(circle at 65% 30%, #adc9af, #4f8263 52%, #173e2e); }
+.media-panel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.media-panel img[data-error] { display: none; }
+.media-panel::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 54%, rgba(8,32,23,.4)); }
+.media-panel-label { position: absolute; bottom: 20px; left: 22px; right: 15px; z-index: 2; color: white; font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 1px 10px #0b281c; }
+
+/* Hero principal: imagem institucional da FORP + texto com contraste */
+.hero { background: linear-gradient(140deg, #fff 10%, #f5f8f4 100%); }
+.hero-grid { grid-template-columns: minmax(0,1.06fr) minmax(0,.94fr); min-height: 680px; padding-block: 68px 76px; gap: clamp(32px, 5.6vw, 85px); }
+.hero-copy h1 { font-size: clamp(3.2rem,5.25vw,5.45rem); letter-spacing: -.072em; line-height: 1.075; }
+.hero-eyebrow { font-size: .67rem; }
+.hero-copy > p { font-size: 1.02rem; line-height: 1.78; }
+.hero-showcase { position: relative; height: 510px; min-width: 0; border-radius: 18px; overflow: hidden; isolation: isolate; background: #164735; box-shadow: 0 24px 65px rgba(16,66,39,.15); }
+.hero-photo, .hero-photo img { height: 100%; width: 100%; }
+.hero-photo img { object-fit: cover; object-position: center 55%; }
+.hero-photo::after { background: linear-gradient(180deg,rgba(0,0,0,.17),transparent 33%,rgba(2,28,19,.68)); }
+.showcase-top-label { position: absolute; z-index: 2; top: 24px; left: 24px; padding: 11px 14px; border-radius: 8px; background: rgba(255,255,255,.94); color: var(--forest); font-size: .64rem; font-weight: 800; letter-spacing: .12em; }
+.showcase-bottom { position: absolute; z-index: 2; bottom: 28px; left: 28px; right: 28px; display: flex; align-items: center; gap: 15px; color: #fff; }
+.showcase-emblem { width: 49px; height: 49px; border: 1px solid rgba(255,255,255,.4); display: grid; place-items: center; border-radius: 12px; background: rgba(255,255,255,.16); backdrop-filter: blur(8px); flex-shrink: 0; }
+.showcase-bottom div { display: grid; gap: 4px; }
+.showcase-bottom strong { font-size: 1.12rem; line-height: 1.2; letter-spacing: -.025em; }
+.showcase-bottom small { font-size: .74rem; color: #daeee2; }
+.trust-band { background: var(--forest); }
+.trust-grid { padding-block: 23px; }
+
+/* Cards de especialidades */
+.service-feature { border-radius: var(--radius-lg); }
+.service-feature:hover { box-shadow: 0 20px 45px rgba(10,43,27,.11); }
+.service-card-visual { height: 240px; background: #dfede4; }
+.service-card-visual::before, .service-card-visual::after { content: none; }
+.service-photo, .service-photo img { height: 100%; width: 100%; }
+.service-photo img { object-fit: cover; transition: transform .55s ease; }
+.service-feature:hover .service-photo img { transform: scale(1.045); }
+.service-photo::after { background: linear-gradient(180deg,rgba(4,37,24,.38),transparent 44%,rgba(3,34,24,.52)); }
+.service-number { z-index: 2; top: 17px; left: 18px; padding: 7px 10px; background: rgba(255,255,255,.92); border-radius: 6px; color: #2f6247; }
+.service-visual-label { z-index: 2; color: #fff; font-size: .64rem; letter-spacing: .11em; text-shadow: 0 1px 9px rgba(5,32,18,.5); }
+.service-feature-copy { position: relative; padding: 26px 28px 30px; }
+.service-feature-copy h3 { margin-bottom: 10px; letter-spacing: -.04em; }
+.service-feature-icon { width: 38px; height: 38px; margin-bottom: 17px; border-radius: 10px; display: grid; place-items: center; background: #e7f4ea; color: var(--green); }
+.service-feature-copy p { color: var(--muted); }
+
+/* Quem somos, bloco editorial */
+.about-home { grid-template-columns: minmax(0,.94fr) minmax(0,1.06fr); gap: clamp(42px,7.5vw,110px); }
+.about-picture { height: 448px; position: relative; border-radius: 17px; overflow: hidden; isolation: isolate; background: var(--forest); box-shadow: 0 18px 50px rgba(23,60,36,.08); }
+.about-picture-image, .about-picture-image img { width: 100%; height: 100%; }
+.about-picture-image img { object-fit: cover; }
+.about-picture-image::after { background: linear-gradient(180deg,transparent 37%,rgba(6,35,25,.78)); }
+.about-picture-caption { z-index: 2; position: absolute; bottom: 28px; left: 28px; right: 25px; display: flex; align-items: center; gap: 12px; color: white; font-size: 1.3rem; font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
+.about-picture-caption b { font-size: .67rem; font-weight: 700; letter-spacing: .04em; }
+.caption-signal { width: 4px; height: 46px; background: #a5d5a2; border-radius: 6px; }
+.about-copy h2 { letter-spacing: -.055em; }
+
+/* Páginas: títulos, fotografias e listagens */
+.page-hero { background: linear-gradient(145deg,#f1f8f2 0%,#fff 87%); }
+.page-hero:after { opacity: .42; }
+.page-hero h1 { letter-spacing: -.067em; }
+.breadcrumb { margin-bottom: 56px; }
+.detail-hero-visual { padding-bottom: 83px; }
+.detail-hero-visual .breadcrumb { margin-bottom: 44px; }
+.detail-hero-grid { display: grid; grid-template-columns: minmax(0,1.13fr) minmax(0,.87fr); align-items: center; gap: clamp(36px,7vw,95px); }
+.detail-hero-copy h1 { font-size: clamp(2.8rem,4.65vw,4.6rem); margin: 20px 0; line-height: 1.12; max-width: 660px; }
+.detail-hero-copy > p { font-size: 1rem; color: var(--muted); max-width: 600px; line-height: 1.75; }
+.detail-hero-photo { height: 335px; width: 100%; border-radius: 16px; box-shadow: 0 18px 45px rgba(15,48,31,.10); }
+.detail-hero-photo img { object-fit: cover; }
+.detail-hero-links { flex-wrap: wrap; gap: 17px; }
+.detail-hero-links > span { font-size: .75rem; }
+.service-index-visual { padding: 0; overflow: hidden; border-radius: 16px; }
+.service-index-photo { height: 175px; width: 100%; flex-shrink: 0; }
+.service-index-photo img { object-fit: cover; }
+.service-index-body { display: flex; flex-direction: column; flex: 1; padding: 25px 29px 30px; }
+.service-index-body .service-index-top { margin-bottom: 21px; }
+.service-index-body .service-index-icon { width: 50px; height: 50px; border-radius: 12px; }
+.service-index-body h2 { font-size: 1.65rem; }
+.service-index-body > p:not(.service-index-more) { color: var(--muted); font-size: .87rem; }
+.service-index-body .text-link { margin-top: auto; }
+.service-index-body .service-index-divider { margin-top: 8px; }
+.service-index-body ul { padding: 0; }
+.about-story-visual { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); align-items: start; gap: clamp(40px,7vw,100px); }
+.about-story-photo { height: 370px; margin-top: 34px; border-radius: 15px; }
+.about-story-photo img { object-position: center 50%; }
+.about-story-copy { padding-top: 43px; }
+.about-story-copy p { line-height: 1.8; }
+.story-signature { display: flex; align-items: center; gap: 12px; padding-top: 22px; margin-top: 25px; border-top: 1px solid var(--line); color: var(--green); font-size: .82rem; font-weight: 750; }
+
+/* Atendimento: página-alvo do QR Code e seletor global */
+.contact-hub { grid-template-columns: minmax(0,.86fr) minmax(0,1.14fr); gap: clamp(40px,7vw,86px); }
+.contact-hub-intro { position: sticky; top: 125px; }
+.contact-hub-intro > p { color: var(--muted); }
+.hub-mini-note { display: flex; gap: 9px; align-items: center; margin-top: 25px; color: var(--green); font-weight: 760; font-size: .78rem; line-height: 1.5; }
+.hub-mini-note svg { flex-shrink: 0; }
+.contact-regions { display: grid; gap: 28px; }
+.contact-region { display: grid; gap: 11px; }
+.contact-region-heading, .dialog-region-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--forest); font-size: .83rem; font-weight: 800; }
+.contact-region-heading small, .dialog-region-title small { color: #8aa092; font-size: .72rem; font-weight: 700; }
+.contact-region .contact-options { gap: 9px; }
+.contact-option { padding: 16px 18px; border-radius: 12px; }
+.contact-option strong { font-size: .96rem; }
+.contact-option-arrow { color: var(--green); width: 34px; height: 34px; border-radius: 9px; background: #eff7f0; display: grid; place-items: center; }
+.contact-option:hover { transform: translateX(3px); }
+.qr-section h2 em { color: var(--green); font-style: normal; }
+.qr-art { background: radial-gradient(circle,#d8eadb 0%,#e4f1e6 53%,transparent 54%); }
+.qr-phone { width: 205px; height: 355px; padding: 22px 13px; border-color: #173e2e; border-radius: 31px; }
+.qr-phone-content { gap: 9px; padding-top: 8px; }
+.qr-phone-content .qr-phone-logo { font-weight: 800; color: var(--orange); font-size: 1.4rem; letter-spacing: -.06em; }
+.qr-phone-dot { color: var(--green); }
+.qr-phone-content .qr-phone-label { font-size: .72rem; color: var(--forest); margin-bottom: 2px; }
+.qr-phone-content > span:nth-child(n+3) { display: flex; align-items: center; border-left: none; border-radius: 7px; height: 33px; padding: 0 10px; background: #eaf4eb; color: #25563d; font-size: .65rem; font-weight: 700; }
+.whatsapp-float { box-shadow: 0 14px 35px rgba(17,74,41,.28); }
+.whatsapp-dialog { max-height: min(85dvh,850px); }
+.whatsapp-dialog h2 { margin-bottom: 10px; }
+.dialog-region { margin-top: 19px; }
+.dialog-region-title { padding: 0 2px 8px; }
+.dialog-unit-list { display: grid; gap: 8px; }
+.dialog-unit { border-radius: 10px; }
+.dialog-legal { margin-top: 24px; }
+
+/* Regiões responsivas */
+@media (max-width: 1060px) {
+  .hero-grid { gap: 30px; }
+  .hero-copy h1 { font-size: clamp(3.1rem,5.1vw,5rem); }
+  .service-feature-copy { padding-inline: 23px; }
+}
+@media (max-width: 890px) {
+  .header-inner { min-height: 72px; }
+  .header-brand { width: 175px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; padding-block: 62px; }
+  .hero-copy { max-width: 735px; }
+  .hero-copy h1 { font-size: clamp(3.25rem,7vw,5rem); }
+  .hero-showcase { width: 100%; max-width: 680px; height: 415px; margin-inline: auto; }
+  .about-home { grid-template-columns: 1fr 1fr; gap: 35px; }
+  .about-picture { height: 390px; }
+  .detail-hero-grid { gap: 28px; }
+  .detail-hero-copy h1 { font-size: clamp(2.6rem,4.3vw,3.4rem); }
+  .detail-hero-photo { height: 290px; }
+  .service-index-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .service-index-grid .service-index-card:last-child { grid-column: 1/-1; }
+  .contact-hub { grid-template-columns: 1fr 1.2fr; gap: 25px; }
+  .about-story-visual { gap: 38px; }
+  .section { padding-block: 78px; }
+}
+@media (max-width: 640px) {
+  .section { padding-block: 66px; }
+  .hero-grid { padding-block: 46px 59px; gap: 30px; }
+  .hero-copy h1 { font-size: clamp(2.75rem,10.6vw,4.0rem); }
+  .hero-copy > p { font-size: .94rem; }
+  .hero-showcase { height: 385px; border-radius: 13px; }
+  .hero-photo img { object-position: center 52%; }
+  .showcase-top-label { top: 15px; left: 14px; padding: 8px 9px; font-size: .58rem; }
+  .showcase-bottom { left: 18px; right: 17px; bottom: 22px; gap: 10px; }
+  .showcase-emblem { width: 40px; height: 40px; border-radius: 10px; }
+  .showcase-emblem svg { width: 19px; }
+  .showcase-bottom strong { font-size: .94rem; }
+  .showcase-bottom small { font-size: .65rem; }
+  .service-feature-grid, .highlights-grid, .service-list-grid, .service-index-grid,
+  .units-preview, .units-grid, .related-grid, .values-grid, .process-grid, .about-home,
+  .about-story-visual, .contact-hub, .qr-section { grid-template-columns: 1fr; }
+  .service-feature-grid .service-feature:last-child,
+  .service-index-grid .service-index-card:last-child { grid-column: auto; }
+  .service-feature-grid .service-feature:last-child { display: block; }
+  .service-feature-grid .service-feature:last-child .service-card-visual { min-height: 0; height: 210px; }
+  .service-card-visual { height: 210px; }
+  .about-home { gap: 31px; }
+  .about-picture { height: 350px; }
+  .about-picture-caption { left: 22px; bottom: 22px; }
+  .about-story-photo { height: 330px; margin-top: 23px; }
+  .about-story-copy { padding-top: 0; }
+  .detail-hero-visual { padding-bottom: 62px; }
+  .detail-hero-visual .breadcrumb { margin-bottom: 35px; }
+  .detail-hero-copy h1 { font-size: clamp(2.55rem,9.8vw,3.8rem); }
+  .detail-hero-photo { height: 240px; }
+  .detail-hero-links { align-items: flex-start; }
+  .service-index-photo { height: 200px; }
+  .service-index-body { padding: 25px 24px 28px; }
+  .contact-hub { gap: 33px; }
+  .contact-hub-intro { position: static; }
+  .contact-region-heading { font-size: .8rem; }
+  .contact-option { gap: 12px; padding: 13px 14px; }
+  .contact-option strong { font-size: .91rem; }
+  .contact-option small { font-size: .73rem; }
+  .contact-option-icon { width: 41px; height: 41px; }
+  .contact-option-arrow { width: 31px; height: 31px; }
+  .qr-section { gap: 19px; }
+  .qr-art { min-height: 340px; }
+  .qr-phone { transform: scale(.93); }
+  .whatsapp-dialog { width: calc(100vw - 20px); max-height: min(86dvh,730px); padding: 18px; }
+  .whatsapp-dialog h2 { font-size: 1.52rem; }
+  .dialog-region { margin-top: 17px; }
+  .dialog-unit { padding: 12px 14px; }
+  .footer-bottom { padding-bottom: 90px; }
+}
+@media (max-width: 375px) {
+  .hero-copy h1 { font-size: 2.55rem; }
+  .hero-showcase { height: 330px; }
+  .showcase-bottom small { display: none; }
+  .contact-option-icon { width: 37px; height: 37px; }
+  .contact-option-arrow { width: 29px; height: 29px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-photo img { transform: none !important; }
+}

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { serviceAnchor, serviceGroups, serviceHref } from '../data/services';
+const [medicine, engineering, training] = serviceGroups;
+const topics = [
+  { label: 'Exames ocupacionais', href: `${serviceHref(medicine)}#${serviceAnchor('Exame clínico ocupacional')}`, icon: 'health' },
+  { label: 'PGR e gestão de riscos', href: `${serviceHref(engineering)}#${serviceAnchor('PGR — Programa de Gerenciamento de Riscos')}`, icon: 'shield' },
+  { label: 'eSocial SST', href: `${serviceHref(engineering)}#${serviceAnchor('eSocial — SST')}`, icon: 'globe' },
+  { label: 'Treinamentos em NRs', href: serviceHref(training), icon: 'training' },
+];
+---
+<section class="quick-services" aria-label="Serviços procurados">
+  <div class="container quick-services-layout">
+    <div class="quick-services-lead"><strong>Acesso rápido</strong></div>
+    <div class="quick-services-items">
+      {topics.map(item => (
+        <a href={item.href} class="quick-services-item">
+          <span class="quick-services-icon"><Icon name={item.icon} size={20}/></span>
+          <span class="quick-services-copy"><strong>{item.label}</strong></span>
+          <Icon name="arrow" size={18}/>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

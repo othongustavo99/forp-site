@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 84" role="img" aria-labelledby="title">
+  <title id="title">FORP</title>
+  <!-- Marca minimalista para cabeçalho claro; sem assinatura inferior. -->
+  <rect width="225" height="84" fill="#ffffff" />
+  <g transform="translate(0,-1)">
+    <circle cx="51" cy="12" r="11" fill="#27754b" />
+    <path d="M32 32c-8-5-19-6-24 1-7 10 1 21 15 22 11 1 17-3 24 4-2-12-6-21-15-27Z" fill="#27754b" />
+    <path d="M49 34c-6-8-15-8-20-3 10 5 16 15 17 28 1 15 12 24 24 18 10-5 12-17 7-29-6-14-17-23-28-14Z" fill="#80b967" />
+    <path d="M76 36c5-10 17-14 24-8 9 9 5 22-7 26-8 3-14 2-22 11 2-15 1-22 5-29Z" fill="#27754b" />
+  </g>
+  <text x="108" y="64" fill="#b96c3d" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="400" letter-spacing="-2.1">forp</text>
+</svg>

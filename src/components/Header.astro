@@ -1,0 +1,50 @@
+---
+import Icon from './Icon.astro';
+import BrandMark from './BrandMark.astro';
+const links = [
+  { label: 'Início', href: '/' },
+  { label: 'Quem somos', href: '/quem-somos/' },
+  { label: 'Serviços', href: '/servicos/', related: ['/servicos-de-', '/capacitacao-de-'] },
+  { label: 'Convênio', href: '/convenio-forp/' },
+  { label: 'Unidades', href: '/unidades/' },
+  { label: 'Dúvidas', href: '/duvidas-frequentes/' },
+];
+const path = Astro.url.pathname;
+function current(link: (typeof links)[number]) {
+  if (path === link.href) return 'page';
+  if (link.related?.some(prefix => path.startsWith(prefix))) return 'location';
+}
+---
+<header class="header" id="topo">
+  <div class="container header-inner">
+    <a href="/" class="header-brand" aria-label="FORP — página inicial"><BrandMark context="header"/></a>
+    <nav class="nav-desktop" aria-label="Menu principal">
+      {links.map(link => <a href={link.href} aria-current={current(link)}>{link.label}</a>)}
+    </nav>
+    <a href="/contato/" class="header-cta" aria-current={path === '/contato/' ? 'page' : undefined}>Contato <Icon name="arrow" size={17}/></a>
+    <details class="nav-mobile" id="nav-mobile">
+      <summary aria-label="Abrir menu de navegação"><Icon name="menu" size={23}/></summary>
+      <nav aria-label="Menu para celular">
+        {links.map(link => <a href={link.href} aria-current={current(link)}>{link.label}<Icon name="arrow" size={16}/></a>)}
+        <a class="nav-mobile-cta" href="/contato/" aria-current={path === '/contato/' ? 'page' : undefined}>Contato e WhatsApp <Icon name="arrow" size={16}/></a>
+      </nav>
+    </details>
+  </div>
+</header>
+<script>
+  const mobile = document.querySelector<HTMLDetailsElement>('#nav-mobile');
+  const toggle = mobile?.querySelector('summary');
+  mobile?.addEventListener('toggle', () => {
+    toggle?.setAttribute('aria-label', mobile.open ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+  });
+  mobile?.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => { if (mobile) mobile.open = false; }));
+  document.addEventListener('click', (event) => {
+    if (mobile?.open && event.target instanceof Node && !mobile.contains(event.target)) mobile.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobile?.open) {
+      mobile.open = false;
+      mobile.querySelector('summary')?.focus();
+    }
+  });
+</script>

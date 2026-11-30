@@ -1,0 +1,19 @@
+name: Validar site FORP
+on:
+  push:
+  pull_request:
+jobs:
+  qualidade:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.node-version'
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Validar componentes, build e links internos
+        run: npm run verify

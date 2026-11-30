@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+---
+<BaseLayout title="Dúvidas frequentes | FORP" description="Respostas sobre serviços de saúde e segurança do trabalho, unidades de atendimento e o contato da FORP pelo WhatsApp.">
+  <section class="page-hero faq-page-hero"><div class="container">
+    <p class="breadcrumb"><a href="/">Início</a> <span>/</span> Dúvidas frequentes</p>
+    <span class="eyebrow">Central de informações</span>
+    <h1>Suas dúvidas, <em>nossas orientações.</em></h1>
+    <p>Informações práticas para conhecer os serviços e encontrar o atendimento adequado.</p>
+  </div></section>
+  <FaqSection />
+  <SectionCTA heading="Precisa conversar sobre a sua empresa?" description="Escolha uma unidade e explique sua necessidade diretamente à equipe da FORP." />
+</BaseLayout>

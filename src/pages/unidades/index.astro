@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import UnitPhotoGallery from '../../components/UnitPhotoGallery.astro';
+import { units, whatsappLink, mapsLink } from '../../data/site';
+import { unitPhotos } from '../../data/media';
+const hasGallery = units.some(unit => unitPhotos[unit.id]?.length);
+---
+<BaseLayout title="Unidades | FORP" description="Endereços, mapas e contatos das unidades FORP em Cambuí, Camanducaia, Monte Verde, Joanópolis e Bragança Paulista.">
+  <section class="page-hero units-page-hero">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Início</a> <span>/</span> Unidades</p>
+      <h1>Unidades da FORP</h1>
+      <p>Consulte o endereço e os canais de atendimento de cada unidade em Minas Gerais e São Paulo.</p>
+      {hasGallery && <a class="text-link" href="#fotos-das-unidades">Ver fotos das unidades <Icon name="arrow" size={18}/></a>}
+    </div>
+  </section>
+  <section class="section units-directory" aria-label="Endereços e contatos">
+    <div class="container units-grid">
+      {units.map(unit => (
+        <article class="unit-card" id={unit.id}>
+          <div class="unit-card-heading">
+            <span class="unit-card-state">{unit.state}</span>
+            {unitPhotos[unit.id]?.length > 0 && (
+              <a class="text-link unit-gallery-link" href={`#fotos-${unit.id}`} aria-label={`Fotos da unidade de ${unit.city}`}>
+                Fotos <Icon name="arrow" size={16}/>
+              </a>
+            )}
+          </div>
+          <h2>{unit.city}</h2>
+          <div class="unit-address">
+            <Icon name="pin" size={19}/>
+            <p>{unit.street}<br/>{unit.neighborhood}{unit.complement && <><br/>{unit.complement}</>}</p>
+          </div>
+          <div class="unit-phone">
+            <Icon name="phone" size={18}/>
+            <a href={`tel:+${unit.whatsapp}`} aria-label={`Ligar para a unidade de ${unit.city}: ${unit.phone}`}>{unit.phone}</a>
+          </div>
+          <div class="unit-actions">
+            <a class="btn btn-primary" href={whatsappLink(unit)} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp da unidade de ${unit.city} (abre em nova aba)`}>
+              <Icon name="whatsapp" size={18}/> WhatsApp
+            </a>
+            <a class="btn btn-outline" href={mapsLink(unit)} target="_blank" rel="noopener noreferrer" aria-label={`Ver no mapa a unidade de ${unit.city} (abre em nova aba)`}>
+              Ver no mapa <Icon name="up" size={17}/>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <UnitPhotoGallery/>
+</BaseLayout>

@@ -1,0 +1,43 @@
+{
+  "name": "forp-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 0.0.0.0",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check",
+    "preflight": "node scripts/audit-source.mjs",
+    "audit": "node scripts/audit-site.mjs",
+    "verify": "npm run preflight && npm run check && npm run build && npm run audit && npm run audit:experiencia && npm run audit:aprovacao",
+    "apresentar": "astro dev --host 0.0.0.0 --port 4321",
+    "rede": "node scripts/mostrar-rede.mjs",
+    "fotos:forp": "node scripts/obter-fotos-forp.mjs && node scripts/otimizar-fotos.mjs",
+    "fotos:otimizar": "node scripts/otimizar-fotos.mjs",
+    "fotos:status": "node scripts/status-fotos.mjs",
+    "fotos:revisar": "node scripts/gerar-painel-fotos.mjs",
+    "fotos:reindexar": "node scripts/reindexar-fotos.mjs && node scripts/otimizar-fotos.mjs",
+    "checar:apresentacao": "npm run verify && npm run marca:status && npm run fotos:status",
+    "audit:experiencia": "node scripts/audit-experiencia.mjs",
+    "marca:forp": "node scripts/obter-logo-forp.mjs",
+    "marca:status": "node scripts/status-identidade.mjs",
+    "identidade:forp": "npm run fotos:forp && npm run marca:forp",
+    "revisar:apresentacao": "npm run preflight && npm run marca:status && npm run fotos:status",
+    "reuniao:verificar": "npm run checar:apresentacao && npm run visual:verificar && node scripts/relatorio-reuniao.mjs",
+    "visual:verificar": "node scripts/relatorio-visual.mjs",
+    "audit:aprovacao": "node scripts/audit-aprovacao.mjs",
+    "aprovacao:forp": "npm run reuniao:verificar"
+  },
+  "dependencies": {
+    "astro": "7.4.4",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.6",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

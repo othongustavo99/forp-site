@@ -1,0 +1,31 @@
+/* FORP · Fase 11. Curadoria fotográfica, refinamento de marca e cartões de unidade. */
+.header-brand { display:flex; align-items:center; min-height:62px; }
+.header-brand .forp-brand-mark { display:block; width:100%; max-height:64px; object-fit:contain; object-position:left center; }
+.footer-intro .forp-brand-mark { max-width:211px; max-height:100px; width:auto; height:auto; object-fit:contain; object-position:left center; }
+.forp-original-mark-panel { border-top:1px solid #e6efe7; margin-top:24px; padding-top:18px; display:flex; align-items:center; gap:18px; }
+.forp-original-mark-panel .forp-brand-about { display:block; width:min(42%,230px); height:auto; max-height:120px; object-fit:contain; object-position:left center; }
+.forp-original-mark-panel > span { color:#567466; font-size:.8rem; font-weight:650; line-height:1.5; }
+/* Unidade com foto real quando estiver no acervo; unidades sem foto não recebem imagem fictícia. */
+.unit-card-photo { position:relative; overflow:hidden; border-radius:9px; margin:-10px -10px 22px; height:clamp(165px,19vw,225px); background:#e9f0e9; }
+.unit-card-photo img { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+.unit-card-photo:after { content:""; position:absolute; inset:50% 0 0; background:linear-gradient(transparent,rgba(11,47,32,.52)); pointer-events:none; }
+.unit-card-photo span { position:absolute; bottom:13px; left:15px; z-index:1; font-size:.68rem; font-weight:750; letter-spacing:.015em; color:#fff; }
+.unit-card:has(.unit-card-photo) { padding-top:30px; }
+/* Mantém legibilidade e proporções com fotografias originais, inclusive em telas menores. */
+.hero-showcase .hero-photo img, .service-card-visual .service-photo img { image-rendering:auto; }
+.service-feature { transition:border-color .2s ease, transform .2s ease; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .service-feature:hover { border-color:#afcbb8; transform:translateY(-2px); }
+}
+@media(max-width:890px) {
+ .header-brand .forp-brand-mark { max-height:56px; }
+ .unit-card-photo { height:190px; }
+}
+@media(max-width:640px) {
+ .header-brand { min-height:53px; }
+ .header-brand .forp-brand-mark { max-height:50px; }
+ .unit-card-photo { height:205px; margin:-3px -3px 18px; }
+ .forp-original-mark-panel { align-items:flex-start; flex-direction:column; }
+ .forp-original-mark-panel .forp-brand-about { width:min(65%,240px); }
+}
+@media(prefers-reduced-motion:reduce) {.service-feature { transition:none; }}

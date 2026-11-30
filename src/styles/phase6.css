@@ -1,0 +1,81 @@
+/* FASE 06 — Apresentação comercial, acesso rápido e ergonomia mobile. */
+:root { --content-highlight: #e5f1e9; }
+
+/* Acesso direto a categorias que empresas mais procuram */
+.quick-services { background: #ffffff; border-bottom: 1px solid #e6eee7; }
+.quick-services-layout { display: grid; grid-template-columns: minmax(140px,.65fr) minmax(0,3fr); gap: 25px; align-items: center; padding-block: 29px; }
+.quick-services-lead { display: grid; gap: 7px; }
+.quick-services-lead span { color: #648275; font-size: .62rem; font-weight: 800; letter-spacing: .13em; }
+.quick-services-lead strong { color: #143c2c; font-size: .97rem; line-height: 1.3; letter-spacing: -.02em; }
+.quick-services-items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+.quick-services-item { text-decoration: none; display: flex; align-items: center; gap: 10px; border: 1px solid #dce9df; padding: 15px 14px; border-radius: 11px; min-width: 0; min-height: 76px; background: #fbfdfb; transition: border-color .2s,background .2s; }
+.quick-services-item:hover { border-color: #9bc9a9; background: #eff8f1; }
+.quick-services-item > svg { margin-left: auto; flex-shrink: 0; color: #388158; }
+.quick-services-icon { width: 39px; height: 39px; border-radius: 9px; flex-shrink: 0; display: grid; place-items: center; background: #e4f1e7; color: #226f44; }
+.quick-services-copy { display: grid; gap: 4px; min-width: 0; }
+.quick-services-copy small { font-size: .64rem; color: #678273; font-weight: 600; line-height: 1.2; }
+.quick-services-copy strong { font-size: .79rem; color: #234b34; line-height: 1.28; font-weight: 780; }
+
+/* Cards informativos clicáveis sem esconder a descrição. */
+.highlight { display: flex; flex-direction: column; }
+.highlight-title-link { text-decoration: none; }
+.highlight-title-link:hover { color: var(--green); }
+.highlight-more { margin-top: auto; display: inline-flex; align-items: center; gap: 7px; padding-top: 15px; font-size: .76rem; color: #227349; font-weight: 800; text-decoration: none; }
+.highlight-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Unidade + duas ações reais: endereço ou iniciar contato. */
+.unit-preview-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.unit-preview-actions > a { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 12px; text-decoration: none; font-size: .73rem; font-weight: 750; border-radius: 8px; color: #266847; background: #edf6ee; }
+.unit-preview-actions > a:hover { background: #dceee0; }
+.unit-preview-actions > a.unit-preview-wa { background: #145d3d; color: #fff; }
+.unit-preview-actions > a.unit-preview-wa:hover { background: #22764e; }
+.contact-option:target { outline: 2px solid #65ac79; outline-offset: 3px; background: #eef8f0; }
+
+/* A barra fixa usa links verdadeiros. Mantém acesso sem JavaScript. */
+.mobile-actions { display: none; }
+@media (max-width: 1040px) {
+  .quick-services-layout { grid-template-columns: 1fr; gap: 12px; }
+  .quick-services-lead { display: flex; gap: 13px; align-items: baseline; }
+}
+@media (max-width: 1040px) {
+  .unit-preview { flex-wrap: wrap; }
+  .unit-preview-actions { padding-left: 55px; justify-content: flex-start; }
+}
+@media (max-width: 890px) {
+  .nav-desktop { display: none; }
+  .nav-mobile { display: block; margin-left: auto; }
+  .header-cta { display: none; }
+  .quick-services { overflow: hidden; }
+  .quick-services-items { gap: 8px; }
+  .quick-services-item { padding: 12px 10px; gap: 8px; }
+  .quick-services-icon { width: 34px; height: 34px; }
+  .quick-services-item > svg { width: 16px; }
+}
+@media (max-width: 640px) {
+  .quick-services-layout { padding-block: 24px; gap: 15px; }
+  .quick-services-lead { display: grid; gap: 5px; }
+  .quick-services-items { grid-template-columns: 1fr; gap: 8px; }
+  .quick-services-item { min-height: 65px; padding: 10px 13px; }
+  .quick-services-icon { width: 37px; height: 37px; }
+  .quick-services-copy strong { font-size: .84rem; }
+  .unit-preview { align-items: flex-start; gap: 13px; flex-direction: column; }
+  .unit-preview-actions { justify-content: flex-start; width: 100%; padding-left: 55px; }
+  .unit-preview-actions > a { min-height: 41px; }
+  .mobile-actions { position: fixed; z-index: 109; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: .94fr 1.35fr; align-items: center; gap: 10px; padding: 10px max(14px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); background: rgba(255,255,255,.98); border-top: 1px solid #dae6dc; box-shadow: 0 -10px 36px rgba(16,66,36,.08); }
+  .mobile-actions a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; min-width: 0; padding: 8px 10px; border: 1px solid #d0e1d4; border-radius: 11px; background: #f3f8f4; color: #1a5d39; font-size: .73rem; line-height: 1.18; font-weight: 780; text-align: center; text-decoration: none; }
+  .mobile-actions a.mobile-actions-contact { background: #14623f; color: #fff; border-color: #14623f; }
+  .mobile-actions a[aria-current=page] { box-shadow: inset 0 0 0 1px #88bd98; }
+  .mobile-actions svg { flex-shrink: 0; }
+  body { padding-bottom: calc(83px + env(safe-area-inset-bottom)); }
+  .footer-bottom { padding-bottom: 30px; }
+  .whatsapp-float { display: none; }
+  .whatsapp-dialog { max-height: min(78dvh,650px); }
+}
+@media (max-width: 359px) {
+  .mobile-actions { grid-template-columns: 1fr 1.3fr; gap: 6px; padding-inline: 9px; }
+  .mobile-actions a { font-size: .66rem; padding-inline: 5px; }
+  .unit-preview-actions { padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-services-item { transition: none; }
+}

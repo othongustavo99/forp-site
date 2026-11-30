@@ -1,0 +1,52 @@
+/* FASE 09: identidade corporativa, programa Conveniado FORP e redes sociais. */
+/* Cabeçalho responsivo antes que 6 itens causem sobreposição. */
+@media (max-width: 1110px) and (min-width: 891px) {
+  .header-inner { gap: 20px; }
+  .nav-desktop { display: none; }
+  .nav-mobile { display: block; margin-left: auto; }
+}
+.convenio-highlight { background: #0b3428; color: #fff; position: relative; overflow: hidden; }
+.convenio-highlight::before { content: ''; width: 480px; height: 480px; position: absolute; border: 1px solid rgba(198,230,198,.12); border-radius: 50%; right: -180px; top: -235px; pointer-events: none; }
+.convenio-highlight-grid { position: relative; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(270px,.8fr); gap: clamp(30px,6vw,95px); align-items: center; }
+.convenio-highlight h2 { font-size: clamp(2.6rem,4vw,4.2rem); line-height: 1.04; margin: 0 0 16px; max-width: 720px; letter-spacing: -.055em; color: #fff; }
+.convenio-highlight-copy > p { max-width: 600px; font-size: 1.04rem; color: #d4e6d9; line-height: 1.74; margin-bottom: 0; }
+.convenio-highlight-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; }
+.convenio-highlight-actions .convenio-white-button { background: #fff; color: #114d32; border-color: #fff; }
+.convenio-highlight-actions .convenio-white-button:hover { background: #d9f2df; }
+.convenio-secondary-link { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #e0efe3; font-weight: 750; font-size: .84rem; padding-block: 13px; }
+.convenio-secondary-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.convenio-page-hero { background: linear-gradient(120deg,#f3f8f2,#fff); }
+.convenio-hero-cta { margin-top: 14px; }
+.convenio-intro-layout { display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr); align-items: start; gap: clamp(30px,7vw,110px); }
+.convenio-intro-layout h2 { font-size: clamp(2.2rem,4vw,3.4rem); line-height: 1.12; margin-top: 15px; }
+.convenio-intro-layout p { color: #5c7866; font-size: .96rem; }
+.convenio-info-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
+.convenio-info-grid article { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 13px; padding: 33px 30px; min-width: 0; }
+.convenio-info-icon { display: grid; place-items: center; width: 53px; height: 53px; color: #276d47; background: #e4f1e7; border-radius: 11px; margin-bottom: 35px; }
+.convenio-info-grid h3 { font-size: 1.42rem; letter-spacing: -.045em; margin: 10px 0 12px; }
+.convenio-info-grid p { color: #617b6b; font-size: .83rem; margin: 0; }
+.convenio-question-layout { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: clamp(30px,7vw,90px); }
+.convenio-question-layout h2 { font-size: clamp(2.2rem,3vw,3rem); margin: 15px 0 20px; }
+.convenio-question-layout p { color: #607c6c; font-size: .9rem; }
+.convenio-questions { border-top: 1px solid var(--line); }
+.convenio-questions details { border-bottom: 1px solid var(--line); }
+.convenio-questions summary { display: flex; align-items: center; justify-content: space-between; gap: 18px; list-style: none; cursor: pointer; padding: 23px 0; color: #193d29; font-size: .95rem; font-weight: 720; }
+.convenio-questions summary::-webkit-details-marker { display: none; }
+.convenio-questions summary span { font-size: 1.4rem; line-height: 1; color: #317b50; flex-shrink: 0; }
+.convenio-questions details[open] summary span { transform: rotate(45deg); }
+.convenio-questions p { margin-bottom: 22px; padding-right: 30px; }
+@media(max-width:890px) {
+  .convenio-highlight-grid { grid-template-columns: 1fr; }
+  .convenio-intro-layout,.convenio-question-layout { grid-template-columns: 1fr; gap: 25px; }
+  .convenio-info-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:640px) {
+  .convenio-highlight h2 { font-size: clamp(2.65rem,10vw,3.6rem); }
+  .convenio-highlight-copy > p { font-size: .9rem; }
+  .convenio-highlight-actions { flex-direction: column; align-items: stretch; }
+  .convenio-highlight-actions .btn,.convenio-secondary-link { justify-content: center; }
+  .convenio-info-grid { grid-template-columns: 1fr; gap: 12px; }
+  .convenio-info-grid article { padding: 27px 25px; }
+  .convenio-info-icon { margin-bottom: 24px; }
+  .convenio-page-hero h1 { font-size: clamp(2.5rem,10vw,3.3rem); }
+}

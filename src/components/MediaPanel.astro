@@ -1,0 +1,27 @@
+---
+import { media, type MediaKey } from '../data/media';
+interface Props {
+  image: MediaKey;
+  className?: string;
+  eager?: boolean;
+  label?: string;
+}
+const { image, className = '', eager = false, label } = Astro.props;
+const asset = media[image];
+const isOriginalPhoto = !asset.src.toLowerCase().endsWith('.svg');
+---
+<div class={`media-panel media-panel-${image} ${className}`} data-media-kind={isOriginalPhoto ? 'photo' : 'illustration'}>
+  <img
+    src={asset.src}
+    srcset={asset.srcSet}
+    sizes={asset.srcSet ? asset.sizes : undefined}
+    alt={asset.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : 'auto'}
+    width={asset.width || 1200}
+    height={asset.height || 800}
+    style={`object-position: ${asset.position || 'center'};`}
+  />
+  {label && <span class="media-panel-label">{label}</span>}
+</div>

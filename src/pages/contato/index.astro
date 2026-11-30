@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { units, whatsappLink } from '../../data/site';
+
+const regions = [
+  { name: 'Minas Gerais', code: 'MG' },
+  { name: 'São Paulo', code: 'SP' },
+];
+---
+<BaseLayout title="Contato e WhatsApp | FORP" description="Escolha uma das cinco unidades da FORP e fale com a equipe por WhatsApp ou telefone.">
+  <section class="contact-page section" id="atendimento">
+    <div class="container">
+      <p class="breadcrumb"><a href="/">Início</a> <span>/</span> Contato</p>
+      <div class="contact-page-grid">
+        <div class="contact-page-intro">
+          <h1>Fale com a FORP</h1>
+          <p>Escolha a unidade mais próxima e entre em contato pelo WhatsApp ou por telefone.</p>
+          <a class="text-link" href="/unidades/">Ver endereços e mapas <Icon name="arrow" size={18}/></a>
+        </div>
+        <div>
+          <div id="contact-topic" class="contact-topic" hidden>
+            <span>Assunto: <strong data-topic-name></strong></span>
+            <a href="/contato/" aria-label="Limpar assunto selecionado">Limpar assunto</a>
+          </div>
+          <div class="contact-regions">
+            {regions.map(region => (
+              <section class="contact-region" aria-labelledby={`regiao-${region.code}`}>
+                <h2 id={`regiao-${region.code}`} class="contact-region-heading">{region.name}</h2>
+                <div class="contact-options">
+                  {units.filter(unit => unit.state === region.code).map(unit => (
+                    <article class="contact-option-row" id={unit.id}>
+                      <div class="contact-unit-name"><h3>{unit.city}</h3><p>{unit.phone}</p></div>
+                      <div class="contact-unit-actions">
+                        <a class="btn btn-primary contact-wa" data-contact-wa data-whatsapp-city={unit.city}
+                          href={whatsappLink(unit)} target="_blank" rel="noopener noreferrer"
+                          aria-label={`WhatsApp da unidade de ${unit.city} (abre em nova aba)`}>
+                          <Icon name="whatsapp" size={18}/> WhatsApp
+                        </a>
+                        <a class="contact-call" href={`tel:+${unit.whatsapp}`} aria-label={`Ligar para a unidade de ${unit.city}, no número ${unit.phone}`}>
+                          <Icon name="phone" size={17}/> Ligar
+                        </a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
+          <p class="contact-privacy-note">Evite incluir documentos ou informações médicas na primeira mensagem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { allowedTopics } from '../../data/topics';
+  import { whatsappMessage } from '../../data/site';
+
+  const subject = new URLSearchParams(window.location.search).get('assunto');
+  if (subject && allowedTopics.has(subject)) {
+    const panel = document.querySelector<HTMLElement>('#contact-topic');
+    const name = panel?.querySelector<HTMLElement>('[data-topic-name]');
+    if (name) name.textContent = subject;
+    if (panel) panel.hidden = false;
+
+    const description = document.querySelector<HTMLElement>('#whatsapp-description');
+    if (description) description.textContent += ` Assunto: ${subject}.`;
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-whatsapp-city]').forEach(link => {
+      const city = link.dataset.whatsappCity;
+      if (!city) return;
+      const url = new URL(link.href);
+      url.searchParams.set('text', whatsappMessage(city, subject));
+      link.href = url.href;
+    });
+  }
+</script>

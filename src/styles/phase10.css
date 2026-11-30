@@ -1,0 +1,30 @@
+/* FORP — Fase 10: revisão final de interação e acessibilidade. */
+/* Elementos ocultos por filtros permanecem fora do layout e da navegação por teclado. */
+[hidden] { display: none !important; }
+.mobile-actions button { font: inherit; cursor: pointer; }
+.footer-back-to-top { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; color: #3c7560; font-size: .75rem; font-weight: 750; }
+.footer-back-to-top svg { transform: rotate(-90deg); }
+.footer-back-to-top:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* Layout dos controles inferior mobile, inclusive botão nativo do diálogo. */
+@media (max-width: 640px) {
+  .mobile-actions :is(a,button) {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; min-width: 0; padding: 8px 10px;
+    border: 1px solid #d0e1d4; border-radius: 11px;
+    background: #f3f8f4; color: #1a5d39;
+    font-size: .73rem; line-height: 1.18; font-weight: 780;
+    text-align: center; text-decoration: none;
+  }
+  .mobile-actions .mobile-actions-contact { background: #14623f; color: #fff; border-color: #14623f; }
+  .mobile-actions :is(a,button):focus-visible { outline: 3px solid #d39c65; outline-offset: -3px; }
+  .footer-back-to-top { width: 100%; margin-bottom: 3px; }
+  .whatsapp-dialog { max-height: min(86dvh, 720px); }
+  .dialog-close { min-width: 44px; min-height: 44px; }
+  .dialog-unit { min-height: 60px; }
+}
+@media (max-width: 359px) {
+  .mobile-actions :is(a,button) { font-size: .66rem; padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-back-to-top svg { transition: none; }
+}

@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import MediaPanel from '../components/MediaPanel.astro';
+import SectionCTA from '../components/SectionCTA.astro';
+import FaqSection from '../components/FaqSection.astro';
+import QuickServiceLinks from '../components/QuickServiceLinks.astro';
+import ConvenioForpSection from '../components/ConvenioForpSection.astro';
+import { units } from '../data/site';
+import { serviceGroups, serviceHref } from '../data/services';
+---
+<BaseLayout title="FORP | Medicina Ocupacional e Segurança do Trabalho" description="Medicina ocupacional, engenharia de segurança e treinamentos em NRs. Conheça os serviços da FORP e encontre atendimento em Minas Gerais e São Paulo.">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <h1>Saúde e segurança <em>do trabalho.</em></h1>
+        <p>Medicina ocupacional, engenharia de segurança e treinamentos em NRs para cuidar da sua equipe e prevenir riscos.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/servicos/#catalogo">Buscar um serviço <Icon name="search" size={19}/></a>
+          <a class="btn btn-outline" href="/contato/">Falar com uma unidade <Icon name="arrow" size={19}/></a>
+        </div>
+        <a class="hero-proof" href="/unidades/">
+          <span class="proof-mark"><Icon name="pin" size={17}/></span>
+          {units.length} unidades em Minas Gerais e São Paulo
+        </a>
+      </div>
+      <div class="hero-showcase"><MediaPanel image="hero" className="hero-photo" eager={true}/></div>
+    </div>
+  </section>
+
+  <QuickServiceLinks/>
+
+  <section class="section" id="servicos">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Especialidades da FORP</h2></div>
+        <a class="text-link" href="/servicos/#catalogo">Ver catálogo completo <Icon name="arrow" size={19}/></a>
+      </div>
+      <div class="service-feature-grid">
+        {serviceGroups.map(group => (
+          <article class="service-feature">
+            <div class={`service-card-visual visual-${group.icon}`}>
+              <MediaPanel image={group.icon} className="service-photo"/>
+            </div>
+            <div class="service-feature-copy">
+              <h3>{group.shortTitle}</h3>
+              <p>{group.summary}</p>
+              <a href={serviceHref(group)} class="service-link" aria-label={`Ver serviços de ${group.shortTitle}`}>
+                Ver serviços <Icon name="arrow" size={18}/>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted" id="unidades">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2>Encontre sua unidade</h2></div>
+        <p>Consulte o endereço e escolha como falar com a equipe da sua região.</p>
+      </div>
+      <div class="units-preview">
+        {units.map(unit => (
+          <article class="unit-preview">
+            <div class="unit-location">
+              <span class="unit-marker"><Icon name="pin" size={19}/></span>
+              <div><h3>{unit.city}<span> — {unit.state}</span></h3><p>{unit.street}, {unit.neighborhood}</p></div>
+            </div>
+            <div class="unit-preview-actions">
+              <a href={`/unidades/#${unit.id}`} aria-label={`Endereço da unidade de ${unit.city}`}>Endereço</a>
+              <a href={`/contato/#${unit.id}`} class="unit-preview-wa" aria-label={`Opções de contato da unidade de ${unit.city}`}>Contato</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="section-more"><a href="/unidades/" class="btn btn-outline">Ver todas as unidades <Icon name="arrow" size={19}/></a></div>
+    </div>
+  </section>
+
+  <section class="section" id="quem-somos">
+    <div class="container about-home">
+      <div class="about-picture"><MediaPanel image="clinic" className="about-picture-image"/></div>
+      <div class="about-copy">
+        <span class="eyebrow">Quem somos</span>
+        <h2>Cuidar das pessoas é cuidar do futuro.</h2>
+        <p>A FORP apoia empresas na gestão de riscos e no cuidado com a saúde dos trabalhadores. Reunimos atendimento ocupacional, orientação técnica e capacitação para ajudar sua equipe a trabalhar com mais segurança.</p>
+        <a class="text-link" href="/quem-somos/">Conheça a FORP <Icon name="arrow" size={19}/></a>
+      </div>
+    </div>
+  </section>
+
+  <ConvenioForpSection/>
+  <FaqSection compact={true}/>
+  <SectionCTA/>
+</BaseLayout>

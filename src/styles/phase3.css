@@ -1,0 +1,35 @@
+/* FORP — Fase 03 | arte local, hierarquia mobile e ajustes de acessibilidade */
+.media-panel { background: linear-gradient(145deg, #164c38, #3a9166); }
+.media-panel img { display: block; object-fit: cover; object-position: center; }
+.media-panel::after { background: linear-gradient(180deg, transparent 64%, rgba(4,39,25,.26)); }
+.media-panel-facade::after { background: linear-gradient(180deg,transparent 72%,rgba(4,39,25,.39)); }
+.media-panel-facade img { object-position: 50% 48%; }
+.hero-showcase { background: #1a6044; }
+.hero-showcase .hero-photo::after { background: linear-gradient(180deg,rgba(8,54,34,.04),transparent 44%,rgba(7,50,33,.6)); }
+.hero-showcase .hero-photo img { object-position: 53% center; }
+.hero-showcase .showcase-top-label { background: rgba(255,255,255,.95); }
+.showcase-bottom { text-shadow: 0 1px 7px rgba(3,35,23,.4); }
+.service-photo::after { background: linear-gradient(180deg,transparent 55%,rgba(6,39,26,.39)); }
+.service-index-photo::after { background: linear-gradient(180deg,transparent 60%,rgba(8,43,25,.17)); }
+.about-picture-image::after { background: linear-gradient(180deg,transparent 30%,rgba(5,43,28,.66)); }
+:where(a,button,summary):focus-visible { outline: 3px solid #b8764d; outline-offset: 4px; }
+:target { scroll-margin-top: 115px; }
+.unit-card,.service-index-card,.service-feature { min-width: 0; }
+@media (max-width: 890px) {
+  .hero-showcase { max-width: 700px; }
+  .hero-grid { min-height: 0; }
+}
+@media (max-width: 640px) {
+  .hero-showcase { height: clamp(280px,76vw,380px); }
+  .hero-showcase .showcase-top-label { top: 14px; left: 14px; font-size: .56rem; padding: 9px; }
+  .showcase-bottom { bottom: 18px; left: 17px; right: 17px; }
+  .showcase-bottom strong { font-size: .95rem; }
+  .showcase-bottom small { font-size: .67rem; }
+  .showcase-emblem { width: 40px; height: 40px; }
+  .contact-option { min-height: 76px; }
+  .dialog-unit { min-height: 64px; }
+}
+@media (prefers-contrast: more) {
+  .eyebrow, .muted, .contact-option small { color: #2c533e; }
+  .contact-option, .dialog-unit { border-color: #55866c; }
+}

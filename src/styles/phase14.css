@@ -1,0 +1,61 @@
+/* FORP · Fase 14 — revisão de aprovação comercial.
+ * Contatos por canal, consistência mobile e acabamento editorial.
+ */
+.unit-phone a { color: inherit; text-decoration: underline; text-decoration-color: #b9cfbd; text-underline-offset: 4px; font-weight: 700; }
+.unit-phone a:hover { color: #17764a; text-decoration-color: currentColor; }
+.contact-option-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: stretch; gap: 9px; scroll-margin-top: 118px; }
+.contact-option-row .contact-option { min-width: 0; flex: 1; }
+.contact-call { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 74px; padding: 12px 13px; background: #f4f9f5; border: 1px solid #dce8df; border-radius: 10px; text-decoration: none; color: #276a49; font-size: .75rem; font-weight: 750; }
+.contact-call:hover { border-color: #9bc6a5; background: #e8f4eb; }
+.contact-call:focus-visible { outline: 3px solid #b9774a; outline-offset: 3px; }
+.contact-option-row:target .contact-option { border-color: #74af83; box-shadow: 0 0 0 3px #74af831f; }
+.contact-option:focus-visible, .unit-phone a:focus-visible { outline: 3px solid #b9774a; outline-offset: 3px; }
+@media (max-width: 640px) {
+  .contact-option-row { gap: 7px; scroll-margin-top: 88px; }
+  .contact-call { min-width: 60px; padding: 8px 5px; font-size: .72rem; }
+  .contact-option-row .contact-option { gap: 9px; padding: 12px 10px; }
+  .contact-option-row .contact-option strong { overflow-wrap: anywhere; }
+}
+@media (max-width: 370px) {
+  .contact-call { min-width: 52px; }
+  .contact-option-row .contact-option .contact-option-arrow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-option-row .contact-option { transform: none !important; transition: none !important; }
+}
+
+/* FORP: cabeçalho com o primeiro logotipo ORIGINAL, fundo branco. */
+.header { background: #ffffff; }
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 112px;
+  min-width: 112px;
+  flex-shrink: 0;
+}
+.header-brand .forp-brand-header-original {
+  display: block;
+  width: 106px;
+  height: 82px;
+  max-height: 82px;
+  max-width: none;
+  object-fit: contain;
+  object-position: left center;
+}
+@media (max-width: 890px) {
+  .header-brand { width: 96px; min-width: 96px; }
+  .header-brand .forp-brand-header-original {
+    width: 92px;
+    height: 72px;
+    max-height: 72px;
+  }
+}
+@media (max-width: 640px) {
+  .header-brand { width: 86px; min-width: 86px; }
+  .header-brand .forp-brand-header-original {
+    width: 82px;
+    height: 66px;
+    max-height: 66px;
+  }
+}

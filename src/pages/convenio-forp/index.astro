@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import SectionCTA from '../../components/SectionCTA.astro';
+---
+<BaseLayout title="Conveniado FORP | Parcerias em Saúde e Segurança do Trabalho" description="Conheça o Conveniado FORP e converse com a equipe sobre acompanhamento e serviços de saúde e segurança do trabalho para empresas." whatsappTopic="Conveniado FORP">
+  <section class="page-hero convenio-page-hero"><div class="container">
+    <p class="breadcrumb"><a href="/">Início</a> <span>/</span> Conveniado FORP</p>
+    <span class="eyebrow">Para empresas</span>
+    <h1>Conveniado FORP</h1>
+    <p>Conheça o Conveniado FORP e saiba como a equipe pode orientar sua empresa em Saúde e Segurança do Trabalho.</p>
+    <a class="btn btn-primary convenio-hero-cta" href="/contato/?assunto=Conveniado%20FORP">Consultar condições do convênio <Icon name="arrow" size={18}/></a>
+  </div></section>
+  <section class="section"><div class="container convenio-intro-layout">
+    <div><span class="eyebrow">Conheça a parceria</span><h2>Gestão de SST com acompanhamento e proximidade.</h2></div>
+    <div><p>O Conveniado FORP é uma parceria para empresas que buscam orientação em saúde e segurança do trabalho e acompanhamento dos documentos de SST.</p><p>Os serviços efetivamente incluídos, a periodicidade, o investimento e as condições contratuais devem ser confirmados diretamente com a equipe.</p></div>
+  </div></section>
+  <section class="section section-muted"><div class="container"><div class="section-heading"><div><span class="eyebrow">Informações relevantes</span><h2>O que você pode consultar.</h2></div><p>Entenda o programa antes de definir uma contratação.</p></div>
+    <div class="convenio-info-grid">
+      <article><span class="convenio-info-icon"><Icon name="engineering" size={25}/></span><h3>Documentação de SST</h3><p>A equipe acompanha programas, laudos e registros de saúde e segurança do trabalho.</p></article>
+      <article><span class="convenio-info-icon"><Icon name="shield" size={25}/></span><h3>Inspeção periódica</h3><p>Consulte com a equipe a frequência das revisões e as condições para sua empresa.</p></article>
+      <article><span class="convenio-info-icon"><Icon name="health" size={25}/></span><h3>Orientação comercial</h3><p>Converse com a equipe para esclarecer quais soluções, responsabilidades e condições podem fazer parte da parceria.</p></article>
+    </div>
+  </div></section>
+  <section class="section"><div class="container convenio-question-layout"><div><span class="eyebrow">Dúvidas sobre o convênio</span><h2>Converse antes de contratar.</h2><p>As condições variam conforme a proposta apresentada pela FORP. Não há contratação nem coleta de documentos por esta página.</p></div><div class="convenio-questions">
+    <details><summary>Como faço para conhecer o Convênio FORP? <span aria-hidden="true">+</span></summary><p>Escolha a unidade em Contato e solicite informações sobre o Convênio FORP. Sua mensagem já levará o assunto selecionado.</p></details>
+    <details><summary>Quais serviços estão incluídos? <span aria-hidden="true">+</span></summary><p>O conteúdo e o escopo precisam ser apresentados pela equipe FORP. A lista de serviços institucionais não significa inclusão automática no convênio.</p></details>
+    <details><summary>Existe um preço ou contrato padrão? <span aria-hidden="true">+</span></summary><p>Não apresentamos preços ou condições comerciais neste site. Solicite uma proposta diretamente à FORP.</p></details>
+  </div></div></section>
+  <SectionCTA eyebrow="Convênio FORP" heading="Entenda as condições da parceria para sua empresa." />
+</BaseLayout>

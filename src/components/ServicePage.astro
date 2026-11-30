@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionCTA from './SectionCTA.astro';
+import MediaPanel from './MediaPanel.astro';
+import Icon from './Icon.astro';
+import type { ServiceGroup } from '../data/services';
+import { serviceGroups, serviceHref, serviceAnchor } from '../data/services';
+interface Props { group: ServiceGroup; }
+const { group } = Astro.props;
+---
+<BaseLayout title={`${group.shortTitle} | FORP`} description={`${group.summary} Veja todos os serviços da FORP.`} whatsappTopic={group.shortTitle}>
+  <section class="page-hero detail-hero detail-hero-visual"><div class="container"><p class="breadcrumb"><a href="/">Início</a> <span>/</span> <a href="/servicos/">Serviços</a> <span>/</span> {group.shortTitle}</p><div class="detail-hero-grid"><div class="detail-hero-copy"><span class="eyebrow">{group.eyebrow}</span><h1>{group.title}</h1><p>{group.intro}</p><div class="detail-hero-links"><a class="btn btn-primary" href={`/contato/?assunto=${encodeURIComponent(group.shortTitle)}`}>Conversar sobre esta área <Icon name="arrow" size={18}/></a><span>{group.services.length} serviços</span></div></div><MediaPanel image={group.icon} className="detail-hero-photo" eager={true}/></div></div></section>
+  <section class="section"><div class="container"><div class="section-heading"><div><span class="eyebrow">Conheça os serviços</span><h2>Serviços desta especialidade</h2></div><p>Conheça as principais soluções e consulte nossa equipe para avaliar a necessidade da sua empresa.</p></div><div class="service-list-grid">{group.services.map(s => <article class="service-detail" id={serviceAnchor(s.name)}><div class="service-detail-meta"><Icon name={group.icon} size={21}/></div><h3>{s.name}</h3><p>{s.description}</p><a class="service-detail-action" href={`/contato/?assunto=${encodeURIComponent(s.name)}`}>Solicitar orientação <Icon name="arrow" size={16}/></a></article>)}</div></div></section>
+  <section class="section section-muted"><div class="container"><div class="section-heading"><div><span class="eyebrow">Outras especialidades</span><h2>Explore também.</h2></div></div><div class="related-grid">{serviceGroups.filter(g=>g.slug !== group.slug).map(g=><a href={serviceHref(g)} class="related-item"><span class="related-icon"><Icon name={g.icon} size={24}/></span><span><b>{g.shortTitle}</b><small>{g.summary}</small></span><Icon name="arrow" size={19}/></a>)}</div></div></section>
+  <SectionCTA/>
+</BaseLayout>

@@ -1,0 +1,41 @@
+/* Correção do cabeçalho — usar exatamente a marca enviada pelo usuário. */
+.header-inner { min-height: 96px; }
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  width: auto;
+  min-width: 150px;
+  flex-shrink: 0;
+}
+
+.header-brand .forp-brand-header-exata {
+  display: block;
+  width: auto;
+  height: 76px;
+  max-height: 76px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 890px) {
+  .header-inner { min-height: 84px; }
+
+  .header-brand .forp-brand-header-exata {
+    height: 66px;
+    max-height: 66px;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner { min-height: 74px; }
+
+  .header-brand {
+    min-width: 122px;
+  }
+
+  .header-brand .forp-brand-header-exata {
+    height: 58px;
+    max-height: 58px;
+  }
+}

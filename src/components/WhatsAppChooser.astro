@@ -1,0 +1,44 @@
+---
+import { units, whatsappLink } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { topic?: string; }
+const { topic } = Astro.props;
+const groups = [
+  { state: 'MG', title: 'Minas Gerais', units: units.filter(unit => unit.state === 'MG') },
+  { state: 'SP', title: 'São Paulo', units: units.filter(unit => unit.state === 'SP') },
+];
+---
+<a href="/contato/" class="whatsapp-float" data-open-whatsapp aria-haspopup="dialog" aria-controls="forp-whatsapp-dialog" aria-label="Escolher unidade FORP no WhatsApp"><Icon name="whatsapp" size={27}/><span>WhatsApp</span></a>
+<dialog class="whatsapp-dialog" id="forp-whatsapp-dialog" aria-labelledby="whatsapp-title" aria-describedby="whatsapp-description">
+  <div class="dialog-heading"><span class="dialog-icon"><Icon name="whatsapp" size={24}/></span><button class="dialog-close" type="button" data-close-whatsapp aria-label="Fechar seleção de unidades"><Icon name="close" size={20}/></button></div>
+  <p class="eyebrow">Atendimento FORP</p>
+  <h2 id="whatsapp-title">Escolha a unidade</h2>
+  <p id="whatsapp-description">Selecione sua localidade. A conversa será aberta no WhatsApp da equipe responsável.{topic ? ` Assunto: ${topic}.` : ''}</p>
+  {groups.map(group => <section class="dialog-region" aria-label={`Atendimento em ${group.title}`}>
+    <div class="dialog-region-title"><span>{group.title}</span><small>{group.units.length} {group.units.length === 1 ? 'unidade' : 'unidades'}</small></div>
+    <div class="dialog-unit-list">{group.units.map(unit => <div class="dialog-unit-line"><a href={whatsappLink(unit, topic)} target="_blank" rel="noopener noreferrer" class="dialog-unit" data-whatsapp-city={unit.city} aria-label={`Abrir WhatsApp da unidade de ${unit.city}`}><span><strong>{unit.city}</strong><small>{unit.phone}</small></span><Icon name="whatsapp" size={18}/></a><a class="dialog-unit-address" href={`/unidades/#${unit.id}`} aria-label={`Ver endereço da unidade de ${unit.city}`}><Icon name="pin" size={15}/><span>Endereço</span></a></div>)}</div>
+  </section>)}
+  <small class="dialog-legal">Evite enviar documentos ou informações médicas na primeira mensagem.</small>
+</dialog>
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#forp-whatsapp-dialog');
+  let lastOpener: HTMLAnchorElement | null = null;
+  document.querySelectorAll<HTMLAnchorElement>('[data-open-whatsapp]').forEach(link => link.addEventListener('click', (event) => {
+    if (!dialog || typeof dialog.showModal !== 'function' || event.defaultPrevented
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    if (!dialog.open) {
+      lastOpener = link;
+      dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>('[data-close-whatsapp]')?.focus();
+    }
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-close-whatsapp]').forEach(button => button.addEventListener('click', () => dialog?.close()));
+  dialog?.querySelectorAll<HTMLAnchorElement>('.dialog-unit').forEach(link => link.addEventListener('click', () => dialog.close()));
+  dialog?.addEventListener('close', () => lastOpener?.focus());
+  dialog?.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+</script>

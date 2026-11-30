@@ -1,0 +1,176 @@
+/* FORP — Fase 13 | Curadoria visual editorial e consistência responsiva.
+ * Refinamentos não destrutivos: preserva as fotos da FORP e os SVGs locais de reserva.
+ */
+:root {
+  --forp-surface: #fafbf8;
+  --forp-fog: #eff5ef;
+  --forp-border: #dfe9e1;
+  --forp-caption: #536d5e;
+  --forp-focus: #b9774a;
+}
+
+/* Leitura, proporções e consistência entre páginas */
+html { scroll-padding-top: 104px; }
+body { -webkit-font-smoothing: antialiased; }
+:where(h1,h2,h3,p,li) { overflow-wrap: break-word; }
+:where(.section-heading, .about-copy, .detail-hero-copy, .page-hero .container) > p { text-wrap: pretty; }
+:where(.hero-copy h1, .section-heading h2, .about-copy h2, .page-hero h1, .cta-content h2) { text-wrap: balance; }
+:where(a,button,summary,input,select,textarea):focus-visible {
+  outline: 3px solid var(--forp-focus); outline-offset: 4px;
+}
+:where(.service-detail, .highlight, .service-feature, .unit-card, .unit-preview, .values-grid article, .contact-region) {
+  border-color: var(--forp-border);
+}
+.section-heading h2 { max-width: 800px; line-height: 1.13; }
+.section-heading > p { line-height: 1.75; }
+.section-muted { background-color: var(--forp-surface); }
+
+/* Cabeçalho: reforço de hierarquia e navegação confortável */
+.header { border-bottom-color: rgba(32,80,52,.095); }
+.nav-desktop a { position: relative; white-space: nowrap; }
+.nav-desktop a[aria-current="page"]::after { margin-top: 6px; }
+.header-cta { min-height: 44px; padding-inline: 19px; }
+.header-inner { max-width: 1320px; }
+.nav-mobile nav { box-shadow: 0 22px 55px rgba(10,38,26,.17); }
+
+/* Home: composição fotográfica editorial, sem animações desnecessárias */
+.hero-grid { gap: clamp(36px, 5.2vw, 84px); }
+.hero-copy h1 { max-width: 720px; }
+.hero-copy > p { max-width: 550px; }
+.hero-showcase {
+  border-radius: 22px;
+  box-shadow: 0 22px 65px rgba(19,53,32,.14);
+  border: 1px solid rgba(11,55,34,.075);
+}
+.hero-showcase .hero-photo img { transform: none; }
+.hero-showcase .media-panel[data-media-kind="photo"] img {
+  filter: saturate(.96) contrast(1.025);
+}
+.showcase-top-label {
+  letter-spacing: .1em;
+  padding: 12px 15px;
+  border: 1px solid rgba(29,91,51,.07);
+}
+.showcase-bottom { padding-top: 15px; border-top: 1px solid rgba(255,255,255,.29); }
+.hero-proof { line-height: 1.45; }
+.trust-grid { align-items: center; }
+.trust-grid > div { min-width: 0; }
+
+/* Fotografias e ilustrações: tratamentos diferentes, sem chamar SVG de foto. */
+.media-panel[data-media-kind="photo"] { background: #edf2eb; }
+.media-panel[data-media-kind="photo"] img { filter: saturate(.96) contrast(1.025); }
+.media-panel[data-media-kind="illustration"] {
+  background: linear-gradient(145deg, #e5f0e6, #d0e3d5);
+}
+.media-panel[data-media-kind="illustration"] img { object-fit: cover; }
+.media-panel img { object-fit: cover; }
+
+/* Especialidades: imagens mais presentes, tipografia e cliques claros. */
+.service-feature-grid { gap: 18px; }
+.service-feature {
+  display: flex; flex-direction: column;
+  box-shadow: 0 6px 26px rgba(29,63,40,.025);
+  border-radius: 17px;
+}
+.service-card-visual { height: clamp(216px, 19vw, 265px); }
+.service-feature-copy { display: flex; flex-direction: column; flex: 1; padding: 28px 28px 29px; }
+.service-feature-copy h3 { line-height: 1.22; }
+.service-feature-copy p { min-height: 0; flex: 1; line-height: 1.68; }
+.service-feature-copy .service-link { align-self: flex-start; margin-top: auto; }
+.service-feature-icon { border: 1px solid #d5e6d9; }
+.service-visual-label { letter-spacing: .09em; }
+
+/* Cartões de serviço com mesmo ritmo visual e interação por teclado. */
+.highlights-grid { gap: 16px; }
+.highlight { border-radius: 14px; }
+.highlight h3 { line-height: 1.22; }
+.highlight-title-link:focus-visible { outline-offset: 5px; }
+.service-detail { border-radius: 14px; scroll-margin-top: 112px; }
+.service-detail:target { border-color: #6dad85; box-shadow: 0 0 0 3px rgba(82,150,102,.12); }
+.service-detail p { line-height: 1.73; }
+
+/* Quem somos: imagens com recorte limpo, texto de fácil leitura. */
+.about-picture { border-radius: 18px; }
+.about-picture-caption { max-width: calc(100% - 45px); }
+.about-copy > p, .about-story-copy > p { line-height: 1.86; }
+.about-story-photo { border-radius: 16px; overflow: hidden; }
+.values-grid article { border-radius: 14px; }
+.values-grid article p { line-height: 1.7; }
+
+/* Unidades: endereços, CTA e fotografias da própria empresa. */
+.units-preview { gap: 13px; }
+.unit-preview { min-width: 0; border-radius: 13px; align-items: flex-start; }
+.unit-location { min-width: 0; flex: 1; }
+.unit-location > div { min-width: 0; }
+.unit-preview h3 { line-height: 1.3; }
+.unit-preview-actions { flex-shrink: 0; }
+.unit-card { display: flex; flex-direction: column; border-radius: 16px; }
+.unit-card .unit-actions { margin-top: auto; }
+.unit-card-photo { height: clamp(190px,20vw,245px); border-radius: 11px; }
+.unit-card-photo img { filter: saturate(.96); }
+.original-gallery-cover { overflow: hidden; }
+.original-gallery-cover img { transition: transform .32s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .original-gallery-cover:hover img { transform: scale(1.025); }
+}
+
+/* Menus / rodapé: continuidade da marca sem elementos decorativos excessivos. */
+.footer { border-top: 1px solid rgba(216,233,218,.24); }
+.footer-links a { line-height: 1.5; }
+.footer-bottom { row-gap: 15px; }
+
+@media (min-width: 891px) {
+  .hero-grid { min-height: 665px; }
+  .hero-showcase { height: clamp(470px, 38vw, 565px); }
+}
+@media (max-width: 1110px) {
+  .service-feature-copy { padding-inline: 23px; }
+}
+@media (max-width: 890px) {
+  html { scroll-padding-top: 84px; }
+  .hero-grid { gap: 30px; }
+  .hero-showcase { width: 100%; max-width: 730px; height: min(62vw, 460px); margin-inline: auto; }
+  .service-card-visual { height: 240px; }
+  .service-feature-copy { padding: 25px; }
+  .unit-preview { align-items: center; }
+}
+@media (max-width: 640px) {
+  html { scroll-padding-top: 74px; }
+  .header-inner { min-height: 68px; }
+  .hero-grid { padding-block: 46px 54px; gap: 24px; }
+  .hero-copy h1 { font-size: clamp(2.63rem, 10.2vw, 3.85rem); line-height: 1.095; }
+  .hero-copy > p { line-height: 1.68; }
+  .hero-showcase { height: clamp(295px, 90vw, 410px); border-radius: 14px; }
+  .showcase-top-label { top: 15px; left: 15px; padding: 10px 11px; font-size: .6rem; }
+  .showcase-bottom { left: 17px; right: 17px; bottom: 17px; gap: 10px; }
+  .showcase-emblem { width: 40px; height: 40px; }
+  .showcase-bottom strong { font-size: .96rem; }
+  .showcase-bottom small { font-size: .68rem; }
+  .section { padding-block: 66px; }
+  .section-heading h2 { font-size: clamp(1.98rem, 8.2vw, 2.38rem); }
+  .service-feature-grid { gap: 15px; }
+  .service-card-visual { height: clamp(205px, 61vw, 275px); }
+  .service-feature-copy { padding: 24px; }
+  .service-feature-copy p { flex: none; margin-bottom: 21px; }
+  .about-picture { height: clamp(285px, 90vw, 380px); }
+  .about-picture-caption { left: 20px; bottom: 20px; }
+  .unit-preview { align-items: flex-start; gap: 14px; }
+  .unit-preview-actions { align-self: center; }
+  .unit-card-photo { height: clamp(190px, 57vw, 260px); }
+  .page-hero { padding-block: 35px 58px; }
+  .breadcrumb { margin-bottom: 39px; }
+  .page-hero h1 { line-height: 1.12; }
+  .service-detail { scroll-margin-top: 86px; }
+  .footer-bottom { padding-bottom: calc(95px + env(safe-area-inset-bottom,0px)); }
+  .mobile-actions { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media (max-width: 385px) {
+  .hero-copy h1 { font-size: 2.48rem; }
+  .showcase-bottom small { display: none; }
+  .unit-preview { flex-direction: column; align-items: flex-start; }
+  .unit-preview-actions { align-self: flex-start; }
+  .dialog-unit-address { min-width: 62px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .original-gallery-cover img, .service-photo img { transition: none !important; transform: none !important; }
+}

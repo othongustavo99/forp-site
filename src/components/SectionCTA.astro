@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow?: string; heading?: string; description?: string; }
+const { eyebrow = 'Fale com a FORP', heading = 'A segurança da sua equipe começa por uma conversa.', description = 'Escolha a unidade mais conveniente e fale diretamente com nossa equipe.' } = Astro.props;
+---
+<section class="section cta-wrap" aria-label="Contato com a FORP"><div class="container"><div class="cta-panel"><div class="cta-content"><span class="eyebrow eyebrow-light">{eyebrow}</span><h2>{heading}</h2><p>{description}</p><a class="btn btn-light" href="/contato/">Escolher unidade <Icon name="arrow" size={19}/></a></div><div class="cta-symbol" aria-hidden="true"><span></span><span></span><span></span></div></div></div></section>

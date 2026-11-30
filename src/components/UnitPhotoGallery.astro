@@ -1,0 +1,117 @@
+---
+import { unitPhotos } from '../data/media';
+import { units } from '../data/site';
+import Icon from './Icon.astro';
+const cities = units.filter(unit => (unitPhotos[unit.id] || []).length > 0).map(unit => ({ unit, photos: unitPhotos[unit.id], first: unitPhotos[unit.id][0] }));
+---
+{cities.length > 0 && (
+  <section class="section section-muted original-gallery" id="fotos-das-unidades" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><h2 id="gallery-title">Fotos das unidades</h2></div>
+      </div>
+      <div class="original-gallery-grid">
+        {cities.map(({ unit, photos, first }) => <article class="original-gallery-card" id={`fotos-${unit.id}`}>
+            <a class="original-gallery-cover" href={first.src} data-gallery-open data-unit={unit.id} data-index="0" aria-label={`Ampliar foto da unidade FORP em ${unit.city}`}>
+              <img src={first.src} srcset={first.srcSet} sizes={first.srcSet ? first.sizes : undefined} alt={first.alt} loading="lazy" decoding="async" width={first.width || 980} height={first.height || 680}/>
+              <span class="original-gallery-expand">Ver fotos <Icon name="up" size={14}/></span>
+            </a>
+            {photos.length > 1 && <div class="original-gallery-strip" aria-label={`Mais fotos de ${unit.city}`}>
+              {photos.slice(1,4).map((photo, index) => <a href={photo.src} data-gallery-open data-unit={unit.id} data-index={String(index+1)} aria-label={`Ampliar foto ${index+2} de ${unit.city}`}>
+                <img src={photo.src} srcset={photo.srcSet} sizes={photo.srcSet ? '(max-width: 640px) 25vw, 10vw' : undefined} alt={photo.alt} loading="lazy" decoding="async" width={photo.width || 320} height={photo.height || 220}/>
+              </a>)}
+            </div>}
+            <div class="original-gallery-body">
+              <span>{unit.state}</span><h3>{unit.city}</h3>
+              <p>{unit.street}, {unit.neighborhood}</p>
+              <div class="original-gallery-links"><a href={`/unidades/#${unit.id}`}>Conhecer unidade <Icon name="arrow" size={16}/></a><span>{photos.length} {photos.length === 1 ? 'foto' : 'fotos'}</span></div>
+            </div>
+          </article>)}
+      </div>
+    </div>
+    <dialog class="original-lightbox" id="forp-lightbox" aria-labelledby="forp-lightbox-title">
+      <div class="original-lightbox-header">
+        <div><span>Galeria institucional</span><h3 id="forp-lightbox-title">Unidade FORP</h3></div>
+        <button type="button" class="original-lightbox-close" data-gallery-close aria-label="Fechar galeria"><Icon name="close" size={23}/></button>
+      </div>
+      <div class="original-lightbox-stage">
+        <button type="button" class="original-lightbox-prev" data-gallery-prev aria-label="Foto anterior">‹</button>
+        <img id="forp-lightbox-image" src="/images/forp-institucional.svg" alt="" width="1200" height="800" loading="lazy"/>
+        <button type="button" class="original-lightbox-next" data-gallery-next aria-label="Próxima foto">›</button>
+      </div>
+      <p class="original-lightbox-count" id="forp-lightbox-count" aria-live="polite">1 de 1</p>
+    </dialog>
+  </section>
+)}
+<script>
+  import { unitPhotos } from '../data/media';
+  import { units } from '../data/site';
+  const dialog = document.querySelector<HTMLDialogElement>('#forp-lightbox');
+  const image = dialog?.querySelector<HTMLImageElement>('#forp-lightbox-image');
+  const title = dialog?.querySelector<HTMLElement>('#forp-lightbox-title');
+  const counter = dialog?.querySelector<HTMLElement>('#forp-lightbox-count');
+  const back = dialog?.querySelector<HTMLButtonElement>('[data-gallery-prev]');
+  const next = dialog?.querySelector<HTMLButtonElement>('[data-gallery-next]');
+  let unitId = '';
+  let current = 0;
+  let previousFocus: HTMLElement | null = null;
+  const render = () => {
+    const photos = unitPhotos[unitId] || [];
+    if (!photos.length || !image) return;
+    const photo = photos[current];
+    image.src = photo.src;
+    image.alt = photo.alt;
+    if (photo.srcSet) { image.srcset = photo.srcSet; image.sizes = '(max-width: 680px) 96vw, 84vw'; }
+    else { image.removeAttribute('srcset'); image.removeAttribute('sizes'); }
+    if (counter) counter.textContent = `${current+1} de ${photos.length}`;
+    if (title) title.textContent = `Unidade ${units.find(u => u.id === unitId)?.city || 'FORP'}`;
+    if (back) back.disabled = photos.length < 2;
+    if (next) next.disabled = photos.length < 2;
+  };
+  const move = (amount: number) => {
+    const total = (unitPhotos[unitId] || []).length;
+    if (!total) return;
+    current = (current + amount + total) % total;
+    render();
+  };
+  document.querySelectorAll<HTMLAnchorElement>('[data-gallery-open]').forEach(anchor => anchor.addEventListener('click', event => {
+    if (!dialog || typeof dialog.showModal !== 'function' || event.defaultPrevented
+      || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const id = anchor.dataset.unit || '';
+    if (!unitPhotos[id]?.length) return;
+    event.preventDefault();
+    previousFocus = anchor;
+    unitId = id;
+    current = Math.min(Number(anchor.dataset.index) || 0, unitPhotos[id].length - 1);
+    render();
+    if (!dialog.open) dialog.showModal();
+  }));
+  back?.addEventListener('click', () => move(-1));
+  next?.addEventListener('click', () => move(1));
+  dialog?.querySelector('[data-gallery-close]')?.addEventListener('click', () => dialog.close());
+  dialog?.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
+  });
+  dialog?.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
+  // Gestos horizontais no celular (somente toque); arrastar verticalmente não troca foto.
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const stage = dialog?.querySelector<HTMLElement>('.original-lightbox-stage');
+  stage?.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+  stage?.addEventListener('touchend', event => {
+    if (!dialog?.open || event.changedTouches.length !== 1) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) >= 55 && Math.abs(dx) > Math.abs(dy) * 1.4) move(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  dialog?.addEventListener('close', () => previousFocus?.focus());
+</script>
